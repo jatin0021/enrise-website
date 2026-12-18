@@ -1,0 +1,59 @@
+:root {
+  --enrise-primary: #1664ff;
+  --enrise-primary-hover: #0e53e0;
+  --enrise-primary-soft: #eef4ff;
+  --enrise-primary-border: #bfd4ff;
+  --enrise-btn-green: #1b7f35;
+  --enrise-btn-green-hover: #146629;
+  --enrise-btn-green-soft: #eefbf3;
+  --enrise-btn-green-shadow: rgba(27, 127, 53, 0.24);
+  --enrise-btn-red: #d41122;
+  --enrise-btn-red-hover: #ad0c1a;
+  --enrise-btn-red-soft: #fef2f2;
+  --enrise-btn-red-shadow: rgba(212, 17, 34, 0.22);
+  --enrise-surface: #ffffff;
+  --enrise-surface-soft: #f5f8fc;
+  --enrise-border: #e5eaf2;
+  --enrise-text: #111827;
+  --enrise-muted: #4b5563;
+  --enrise-success-bg: #eefbf3;
+  --enrise-success-border: #bbf7d0;
+  --enrise-success-text: #15803d;
+  --enrise-rose-bg: #fef2f2;
+  --enrise-rose-border: #fecaca;
+  --enrise-rose-text: #b91c1c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}

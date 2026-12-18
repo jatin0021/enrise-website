@@ -1,0 +1,434 @@
+/* Desktop Studio Display With Live Trading Graph */
+.enrise-desktop-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 16px 38px rgba(20, 60, 130, 0.1);
+}
+
+.enrise-desktop-stage__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.enrise-desktop-screen {
+  position: absolute;
+  top: 17.55%;
+  left: 24.28%;
+  width: 51.44%;
+  height: 52.35%;
+  background-color: #f8fafd;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+
+.enrise-term-bar {
+  height: 11cqw;
+  padding: 0 2.6cqw;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e6edf7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5cqw;
+  flex-shrink: 0;
+}
+
+.enrise-term-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1cqw;
+  font-size: 2.3cqw;
+  font-weight: 800;
+  color: #0b0f19;
+  letter-spacing: 0.02em;
+}
+
+.enrise-term-brand__icon {
+  height: 4cqw;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.enrise-term-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4cqw;
+  font-size: 2.2cqw;
+}
+
+.enrise-term-pair strong {
+  font-weight: 700;
+  color: #0b0f19;
+}
+
+.enrise-term-price {
+  font-weight: 600;
+  color: #1664ff;
+}
+
+.enrise-term-chg {
+  padding: 0.4cqw 1.1cqw;
+  border-radius: 999px;
+  background-color: #e6f4ea;
+  color: #137333;
+  font-size: 1.8cqw;
+  font-weight: 700;
+}
+
+.enrise-term-tfs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+}
+
+.enrise-term-tf {
+  border: none;
+  background: transparent;
+  padding: 0.6cqw 1.1cqw;
+  border-radius: 0.7cqw;
+  font-size: 1.8cqw;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.enrise-term-tf--active {
+  background-color: var(--enrise-btn-green-soft);
+  color: var(--enrise-btn-green);
+}
+
+.enrise-term-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.65fr 0.95fr;
+  gap: 1.6cqw;
+  padding: 1.8cqw;
+}
+
+.enrise-term-chart {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 1.2cqw;
+  padding: 3.4cqw 1.2cqw 1cqw;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.enrise-term-chart__overlay {
+  position: absolute;
+  top: 1.2cqw;
+  left: 1.8cqw;
+  display: flex;
+  gap: 1.6cqw;
+  font-size: 1.7cqw;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.enrise-chart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.enrise-term-side {
+  background-color: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 1.2cqw;
+  padding: 1.6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.enrise-term-side__title {
+  font-size: 1.9cqw;
+  font-weight: 700;
+  color: #0b0f19;
+  text-align: left;
+  margin-bottom: 1cqw;
+}
+
+.enrise-term-watchlist {
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+}
+
+.enrise-term-watch-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  align-items: center;
+  gap: 0.8cqw;
+  font-size: 1.65cqw;
+  text-align: left;
+}
+
+.enrise-term-watch-row span {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.enrise-term-watch-row strong {
+  font-weight: 600;
+  color: #0b0f19;
+}
+
+.enrise-term-watch-row em {
+  font-style: normal;
+  font-weight: 600;
+  color: #137333;
+}
+
+.enrise-term-ticket {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1cqw;
+  margin-top: 1.2cqw;
+}
+
+.enrise-term-btn {
+  padding: 1.1cqw 0.8cqw;
+  border-radius: 0.9cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.enrise-term-btn span {
+  font-size: 1.45cqw;
+  font-weight: 700;
+}
+
+.enrise-term-btn strong {
+  font-size: 1.75cqw;
+  font-weight: 700;
+}
+
+.enrise-term-btn--sell {
+  background-color: var(--enrise-btn-red);
+  border: 1px solid var(--enrise-btn-red);
+  color: #ffffff;
+}
+
+.enrise-term-btn--buy {
+  background-color: var(--enrise-btn-green);
+  border: 1px solid var(--enrise-btn-green);
+  color: #ffffff;
+}
+
+/* Mobile Phone Mockup With Trading Graph */
+.enrise-mobile-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.enrise-phone {
+  position: relative;
+  width: 100%;
+  max-width: 288px;
+  background: linear-gradient(145deg, #1f2937 0%, #0b0f19 100%);
+  border-radius: 38px;
+  padding: 12px;
+  box-shadow:
+    0 24px 48px rgba(15, 23, 42, 0.18),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+.enrise-phone__notch {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 18px;
+  background-color: #0b0f19;
+  border-radius: 999px;
+  z-index: 3;
+}
+
+.enrise-phone__screen {
+  background-color: #f8fafd;
+  border-radius: 28px;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.enrise-phone__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #111827;
+  padding: 0 4px 4px;
+}
+
+.enrise-phone__brand {
+  opacity: 0;
+}
+
+.enrise-phone__pair-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  padding-top: 2px;
+}
+
+.enrise-phone__symbol {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0b0f19;
+  line-height: 1.15;
+}
+
+.enrise-phone__sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.enrise-phone__price-col {
+  text-align: right;
+}
+
+.enrise-phone__price {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1664ff;
+  line-height: 1.15;
+}
+
+.enrise-phone__chg {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: #e6f4ea;
+  color: #137333;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.enrise-phone__tf-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background-color: #edf2fa;
+  padding: 3px;
+  border-radius: 8px;
+}
+
+.enrise-phone__tf {
+  border: none;
+  background: transparent;
+  padding: 5px 0;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.enrise-phone__tf--active {
+  background-color: #ffffff;
+  color: var(--enrise-btn-green);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.enrise-phone__chart-box {
+  height: 156px;
+  background-color: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 12px;
+  padding: 10px 8px 6px;
+}
+
+.enrise-phone__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: center;
+}
+
+.enrise-phone__metrics span {
+  display: block;
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.enrise-phone__metrics strong {
+  display: block;
+  font-size: 11.5px;
+  color: #0b0f19;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.enrise-phone__trade-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.enrise-phone__order {
+  border-radius: 10px;
+  padding: 9px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.enrise-phone__order span {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.enrise-phone__order strong {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.enrise-phone__order--sell {
+  background-color: var(--enrise-btn-red);
+  border: 1px solid var(--enrise-btn-red);
+  color: #ffffff;
+}
+
+.enrise-phone__order--buy {
+  background-color: var(--enrise-btn-green);
+  border: 1px solid var(--enrise-btn-green);
+  color: #ffffff;
+}

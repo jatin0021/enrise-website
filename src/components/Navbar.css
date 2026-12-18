@@ -1,0 +1,341 @@
+.enrise-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eceff4;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.enrise-navbar {
+  max-width: 1320px;
+  height: 76px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand Logo */
+.enrise-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.enrise-brand__icon {
+  display: block;
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.enrise-brand__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.enrise-brand__name {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #0b0f19;
+  text-transform: uppercase;
+}
+
+.enrise-brand__sub {
+  margin-top: 3px;
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.21em;
+  color: #1f2937;
+  text-transform: uppercase;
+}
+
+/* Center Navigation */
+.enrise-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.enrise-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #111827;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.enrise-nav__link:hover {
+  color: #1664ff;
+}
+
+.enrise-nav__link--active {
+  color: #1664ff;
+}
+
+.enrise-nav__trigger {
+  background: transparent;
+  border: none;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.enrise-chevron {
+  transition: transform 0.2s ease;
+  margin-top: 1px;
+}
+
+.enrise-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.enrise-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.enrise-dropdown__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  padding: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 120;
+}
+
+.enrise-dropdown__item {
+  display: block;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1f2937;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.enrise-dropdown__item:hover,
+.enrise-dropdown__item--active {
+  background-color: #eef4ff;
+  color: #1664ff;
+}
+
+/* Right Action Buttons */
+.enrise-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.enrise-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.enrise-btn--demo {
+  background-color: var(--enrise-btn-red);
+  color: #ffffff;
+  border: 1px solid var(--enrise-btn-red);
+}
+
+.enrise-btn--demo:hover {
+  background-color: var(--enrise-btn-red-hover);
+  border-color: var(--enrise-btn-red-hover);
+}
+
+.enrise-btn--open {
+  background-color: var(--enrise-btn-green);
+  color: #ffffff;
+  border: 1px solid var(--enrise-btn-green);
+}
+
+.enrise-btn--open:hover {
+  background-color: var(--enrise-btn-green-hover);
+  border-color: var(--enrise-btn-green-hover);
+}
+
+.enrise-btn--full {
+  width: 100%;
+}
+
+/* Mobile Toggle & Drawer */
+.enrise-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.enrise-hamburger {
+  position: relative;
+  width: 18px;
+  height: 2px;
+  background-color: #111827;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.enrise-hamburger::before,
+.enrise-hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background-color: #111827;
+  border-radius: 2px;
+  transition: transform 0.2s ease, top 0.2s ease;
+}
+
+.enrise-hamburger::before {
+  top: -6px;
+}
+
+.enrise-hamburger::after {
+  top: 6px;
+}
+
+.enrise-hamburger.is-open {
+  background-color: transparent;
+}
+
+.enrise-hamburger.is-open::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.enrise-hamburger.is-open::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.enrise-mobile-drawer {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .enrise-navbar {
+    padding: 0 20px;
+    height: 70px;
+  }
+
+  .enrise-nav,
+  .enrise-actions {
+    display: none;
+  }
+
+  .enrise-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .enrise-mobile-drawer {
+    display: block;
+    background-color: #ffffff;
+    border-top: 1px solid #eceff4;
+    padding: 16px 20px 24px;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .enrise-mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .enrise-mobile-link,
+  .enrise-mobile-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 4px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #111827;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .enrise-mobile-link--active {
+    color: #1664ff;
+    font-weight: 600;
+  }
+
+  .enrise-mobile-sublinks {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 0 8px 14px;
+    gap: 4px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .enrise-mobile-sublink {
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    text-decoration: none;
+  }
+
+  .enrise-mobile-sublink:hover,
+  .enrise-mobile-sublink--active {
+    color: #1664ff;
+    font-weight: 600;
+  }
+
+  .enrise-mobile-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+}
