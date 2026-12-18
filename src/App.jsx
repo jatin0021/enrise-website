@@ -9,7 +9,6 @@ import ContactPage from './pages/ContactPage'
 import MarketDetailPage from './pages/MarketDetailPage'
 import PlatformDetailPage from './pages/PlatformDetailPage'
 import AccountActionPage from './pages/AccountActionPage'
-import './App.css'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -23,10 +22,10 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <div className="enrise-app">
+    <div className="min-h-screen w-full bg-white flex flex-col">
       <ScrollToTop />
       <Navbar />
-      <main className="enrise-main">
+      <main className="flex-1 w-full">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/why-enrise" element={<WhyEnrisePage />} />

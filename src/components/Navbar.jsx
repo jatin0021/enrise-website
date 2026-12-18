@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { BrandLogoIcon } from './BrandLogo'
-import './Navbar.css'
 
 const DROPDOWN_ITEMS = {
   About: [
@@ -29,7 +28,7 @@ const DROPDOWN_ITEMS = {
 function ChevronDownIcon({ isOpen }) {
   return (
     <svg
-      className={`enrise-chevron ${isOpen ? 'enrise-chevron--open' : ''}`}
+      className={`transition-transform duration-200 ease-in-out mt-px ${isOpen ? 'rotate-180' : ''}`}
       width="13"
       height="13"
       viewBox="0 0 16 16"
@@ -51,11 +50,11 @@ function BrandLogo({ onNavigate }) {
   return (
     <Link
       to="/"
-      className="enrise-brand"
+      className="inline-flex items-center gap-[10px] no-underline shrink-0"
       aria-label="ENRISE CAPITAL"
       onClick={onNavigate}
     >
-      <BrandLogoIcon className="enrise-brand__icon" alt="ENRISE CAPITAL" />
+      <BrandLogoIcon className="block h-[46px] w-auto object-contain shrink-0" alt="ENRISE CAPITAL" />
     </Link>
   )
 }
@@ -110,15 +109,21 @@ export default function Navbar() {
   }
 
   return (
-    <header className="enrise-header" ref={navRef}>
-      <div className="enrise-navbar">
+    <header
+      className="sticky top-0 z-[100] w-full bg-white border-b border-[#eceff4] shadow-[0_1px_3px_rgba(15,23,42,0.03)]"
+      ref={navRef}
+    >
+      <div className="max-w-[1320px] h-[76px] mx-auto px-8 flex items-center justify-between gap-6 max-[1024px]:px-5 max-[1024px]:h-[70px]">
         <BrandLogo onNavigate={closeMenus} />
 
-        <nav className="enrise-nav" aria-label="Main navigation">
+        <nav
+          className="flex items-center justify-center gap-[30px] max-[1024px]:hidden"
+          aria-label="Main navigation"
+        >
           <Link
             to="/"
-            className={`enrise-nav__link ${
-              activeNav === 'Home' ? 'enrise-nav__link--active' : ''
+            className={`inline-flex items-center gap-[5px] text-[14px] font-medium leading-[1.2] no-underline whitespace-nowrap transition-colors duration-[180ms] ease-in-out hover:text-[#1664ff] ${
+              activeNav === 'Home' ? 'text-[#1664ff]' : 'text-[#111827]'
             }`}
             onClick={closeMenus}
           >
@@ -127,8 +132,8 @@ export default function Navbar() {
 
           <Link
             to="/why-enrise"
-            className={`enrise-nav__link ${
-              activeNav === 'Why Enrise' ? 'enrise-nav__link--active' : ''
+            className={`inline-flex items-center gap-[5px] text-[14px] font-medium leading-[1.2] no-underline whitespace-nowrap transition-colors duration-[180ms] ease-in-out hover:text-[#1664ff] ${
+              activeNav === 'Why Enrise' ? 'text-[#1664ff]' : 'text-[#111827]'
             }`}
             onClick={closeMenus}
           >
@@ -142,14 +147,14 @@ export default function Navbar() {
             return (
               <div
                 key={label}
-                className="enrise-dropdown"
+                className="relative inline-flex items-center"
                 onMouseEnter={() => setOpenDropdown(label)}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
                 <button
                   type="button"
-                  className={`enrise-nav__link enrise-nav__trigger ${
-                    isActive ? 'enrise-nav__link--active' : ''
+                  className={`inline-flex items-center gap-[5px] text-[14px] font-medium leading-[1.2] no-underline whitespace-nowrap transition-colors duration-[180ms] ease-in-out hover:text-[#1664ff] bg-transparent border-none py-2 px-0 cursor-pointer ${
+                    isActive ? 'text-[#1664ff]' : 'text-[#111827]'
                   }`}
                   aria-expanded={isOpen}
                   aria-haspopup="menu"
@@ -160,14 +165,17 @@ export default function Navbar() {
                 </button>
 
                 {isOpen && (
-                  <div className="enrise-dropdown__menu" role="menu">
+                  <div
+                    className="absolute top-full left-0 min-w-[210px] p-2 bg-white border border-[#e5e7eb] rounded-[10px] shadow-[0_12px_30px_rgba(15,23,42,0.08)] flex flex-col gap-[2px] z-[120]"
+                    role="menu"
+                  >
                     {items.map((item) => (
                       <Link
                         key={item.label}
                         to={item.to}
                         role="menuitem"
-                        className={`enrise-dropdown__item ${
-                          pathname === item.to ? 'enrise-dropdown__item--active' : ''
+                        className={`block px-3 py-[9px] text-[13.5px] font-medium no-underline rounded-[6px] transition-[background-color,color] duration-150 ease-in-out hover:bg-[#eef4ff] hover:text-[#1664ff] ${
+                          pathname === item.to ? 'bg-[#eef4ff] text-[#1664ff]' : 'text-[#1f2937]'
                         }`}
                         onClick={closeMenus}
                       >
@@ -181,33 +189,47 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="enrise-actions">
-          <Link to="/try-demo" className="enrise-btn enrise-btn--demo" onClick={closeMenus}>
+        <div className="flex items-center gap-3 shrink-0 max-[1024px]:hidden">
+          <Link
+            to="/try-demo"
+            className="inline-flex items-center justify-center h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)]"
+            onClick={closeMenus}
+          >
             Try Demo
           </Link>
-          <Link to="/open-account" className="enrise-btn enrise-btn--open" onClick={closeMenus}>
+          <Link
+            to="/open-account"
+            className="inline-flex items-center justify-center h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)]"
+            onClick={closeMenus}
+          >
             Open Account
           </Link>
         </div>
 
         <button
           type="button"
-          className="enrise-mobile-toggle"
+          className="hidden max-[1024px]:inline-flex items-center justify-center w-10 h-10 p-0 bg-transparent border border-[#e2e8f0] rounded-lg cursor-pointer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
         >
-          <span className={`enrise-hamburger ${mobileOpen ? 'is-open' : ''}`} />
+          <span
+            className={`relative w-[18px] h-[2px] rounded-[2px] transition-colors duration-200 ease-in-out before:content-[''] before:absolute before:left-0 before:w-[18px] before:h-[2px] before:bg-[#111827] before:rounded-[2px] before:transition-[transform,top] before:duration-200 before:ease-in-out after:content-[''] after:absolute after:left-0 after:w-[18px] after:h-[2px] after:bg-[#111827] after:rounded-[2px] after:transition-[transform,top] after:duration-200 after:ease-in-out ${
+              mobileOpen
+                ? 'bg-transparent before:top-0 before:rotate-45 after:top-0 after:-rotate-45'
+                : 'bg-[#111827] before:-top-[6px] after:top-[6px]'
+            }`}
+          />
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="enrise-mobile-drawer">
-          <nav className="enrise-mobile-nav" aria-label="Mobile navigation">
+        <div className="hidden max-[1024px]:block bg-white border-t border-[#eceff4] pt-4 px-5 pb-6 shadow-[0_12px_24px_rgba(15,23,42,0.06)]">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             <Link
               to="/"
-              className={`enrise-mobile-link ${
-                activeNav === 'Home' ? 'enrise-mobile-link--active' : ''
+              className={`flex items-center justify-between w-full py-3 px-1 text-[15px] no-underline bg-transparent border-none border-b border-[#f1f5f9] cursor-pointer text-left ${
+                activeNav === 'Home' ? 'text-[#1664ff] font-semibold' : 'font-medium text-[#111827]'
               }`}
               onClick={closeMenus}
             >
@@ -216,8 +238,8 @@ export default function Navbar() {
 
             <Link
               to="/why-enrise"
-              className={`enrise-mobile-link ${
-                activeNav === 'Why Enrise' ? 'enrise-mobile-link--active' : ''
+              className={`flex items-center justify-between w-full py-3 px-1 text-[15px] no-underline bg-transparent border-none border-b border-[#f1f5f9] cursor-pointer text-left ${
+                activeNav === 'Why Enrise' ? 'text-[#1664ff] font-semibold' : 'font-medium text-[#111827]'
               }`}
               onClick={closeMenus}
             >
@@ -227,11 +249,11 @@ export default function Navbar() {
             {Object.entries(DROPDOWN_ITEMS).map(([label, items]) => {
               const expanded = mobileExpanded === label
               return (
-                <div key={label} className="enrise-mobile-group">
+                <div key={label}>
                   <button
                     type="button"
-                    className={`enrise-mobile-trigger ${
-                      activeNav === label ? 'enrise-mobile-link--active' : ''
+                    className={`flex items-center justify-between w-full py-3 px-1 text-[15px] no-underline bg-transparent border-none border-b border-[#f1f5f9] cursor-pointer text-left ${
+                      activeNav === label ? 'text-[#1664ff] font-semibold' : 'font-medium text-[#111827]'
                     }`}
                     aria-expanded={expanded}
                     onClick={() =>
@@ -243,13 +265,13 @@ export default function Navbar() {
                   </button>
 
                   {expanded && (
-                    <div className="enrise-mobile-sublinks">
+                    <div className="flex flex-col pt-[6px] pr-0 pb-2 pl-[14px] gap-1 border-b border-[#f1f5f9]">
                       {items.map((item) => (
                         <Link
                           key={item.label}
                           to={item.to}
-                          className={`enrise-mobile-sublink ${
-                            pathname === item.to ? 'enrise-mobile-sublink--active' : ''
+                          className={`py-2 px-0 text-[14px] no-underline hover:text-[#1664ff] hover:font-semibold ${
+                            pathname === item.to ? 'text-[#1664ff] font-semibold' : 'font-medium text-[#475569]'
                           }`}
                           onClick={closeMenus}
                         >
@@ -263,17 +285,17 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="enrise-mobile-actions">
+          <div className="grid grid-cols-2 gap-[10px] mt-[18px]">
             <Link
               to="/try-demo"
-              className="enrise-btn enrise-btn--demo enrise-btn--full"
+              className="inline-flex items-center justify-center w-full h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)]"
               onClick={closeMenus}
             >
               Try Demo
             </Link>
             <Link
               to="/open-account"
-              className="enrise-btn enrise-btn--open enrise-btn--full"
+              className="inline-flex items-center justify-center w-full h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)]"
               onClick={closeMenus}
             >
               Open Account

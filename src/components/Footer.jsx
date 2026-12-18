@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import './Footer.css'
 
 const FOOTER_COLUMNS = [
   {
@@ -107,17 +106,25 @@ const SOCIAL_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="enrise-footer" aria-label="Footer">
-      <div className="enrise-footer__container">
-        <div className="enrise-footer__top">
-          <div className="enrise-footer__columns">
+    <footer
+      className="w-full bg-[linear-gradient(180deg,#f3f6fc_0%,#f5f8fc_62%,#fafcff_88%,#ffffff_100%)] pt-16 overflow-hidden max-sm:pt-12"
+      aria-label="Footer"
+    >
+      <div className="w-full max-w-[1320px] mx-auto px-8 max-sm:px-5">
+        <div className="flex items-start justify-between gap-10 max-[1100px]:flex-col max-[1100px]:gap-9">
+          <div className="flex-1 grid grid-cols-5 gap-7 max-[1100px]:w-full max-[1100px]:grid-cols-3 max-sm:grid-cols-2 max-sm:gap-x-[18px] max-sm:gap-y-6">
             {FOOTER_COLUMNS.map((col) => (
-              <div key={col.heading} className="enrise-footer__col">
-                <h3 className="enrise-footer__col-heading">{col.heading}</h3>
-                <ul className="enrise-footer__list">
+              <div key={col.heading} className="text-left">
+                <h3 className="m-0 mb-4 text-[10.5px] font-bold leading-[1.2] tracking-[0.06em] text-[#1664ff] uppercase">
+                  {col.heading}
+                </h3>
+                <ul className="m-0 p-0 list-none flex flex-col gap-[10px]">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <Link to={link.to} className="enrise-footer__link">
+                      <Link
+                        to={link.to}
+                        className="text-[12px] font-medium leading-[1.35] text-[#111827] no-underline transition-colors duration-[160ms] ease-in-out hover:text-[#1664ff]"
+                      >
                         {link.label}
                       </Link>
                     </li>
@@ -127,13 +134,13 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="enrise-footer__social-col">
-            <p className="enrise-footer__social-heading">
+          <div className="shrink-0 text-left">
+            <p className="m-0 mb-[14px] text-[11px] font-semibold leading-[1.4] text-[#111827]">
               Follow For
               <br />
               The Latest Updates.
             </p>
-            <div className="enrise-footer__social-list">
+            <div className="flex items-center gap-2">
               {SOCIAL_LINKS.map((item) => {
                 const Icon = item.icon
                 return (
@@ -141,7 +148,7 @@ export default function Footer() {
                     key={item.label}
                     href={item.href}
                     aria-label={item.label}
-                    className="enrise-footer__social-btn"
+                    className="w-[30px] h-[30px] rounded-full bg-[var(--enrise-btn-green)] text-white inline-flex items-center justify-center no-underline transition-[background-color,transform] duration-[180ms] ease-in-out hover:bg-[var(--enrise-btn-red)] hover:-translate-y-px"
                   >
                     <Icon />
                   </a>
@@ -151,11 +158,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <hr className="enrise-footer__divider" />
+        <hr className="border-none border-t border-[#dbe4f2] mt-11 mb-8" />
 
-        <div className="enrise-footer__disclosures">
-          <div className="enrise-footer__disclosure-block">
-            <h4 className="enrise-footer__disclosure-title">COMPANY &amp; REGULATION</h4>
+        <div className="flex flex-col gap-5 text-left [&_p]:m-0 [&_p]:text-[10.5px] [&_p]:font-normal [&_p]:leading-[1.55] [&_p]:text-[#4b5563] [&_strong]:text-[#111827] [&_strong]:font-semibold">
+          <div className="flex flex-col gap-[5px]">
+            <h4 className="m-0 mb-[3px] text-[10px] font-bold leading-[1.3] tracking-[0.04em] text-[#111827] uppercase">
+              COMPANY &amp; REGULATION
+            </h4>
             <p>
               Enrise Global Markets Ltd is regulated by the [Regulatory Authority] of
               [Jurisdiction] and operates under an Investment Dealer / Brokerage License
@@ -168,7 +177,7 @@ export default function Footer() {
               <strong>Email:</strong>{' '}
               <a
                 href="mailto:info@enriseglobalmarkets.com"
-                className="enrise-footer__email"
+                className="text-[#1664ff] no-underline font-medium hover:underline"
               >
                 info@enriseglobalmarkets.com
               </a>
@@ -184,8 +193,10 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="enrise-footer__disclosure-block enrise-footer__disclosure-block--risk">
-            <h4 className="enrise-footer__disclosure-title">RISK WARNING</h4>
+          <div className="flex flex-col gap-[5px] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-5 py-4">
+            <h4 className="m-0 mb-[3px] text-[10px] font-bold leading-[1.3] tracking-[0.04em] text-[#b91c1c] uppercase">
+              RISK WARNING
+            </h4>
             <p>
               Trading in Foreign Exchange (Forex, FX) and Contracts for Difference (CFDs)
               on currencies, commodities, indices, and equities involves a high level of
@@ -206,8 +217,10 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="enrise-footer__disclosure-block">
-            <h4 className="enrise-footer__disclosure-title">PROFESSIONAL ADVICE</h4>
+          <div className="flex flex-col gap-[5px]">
+            <h4 className="m-0 mb-[3px] text-[10px] font-bold leading-[1.3] tracking-[0.04em] text-[#111827] uppercase">
+              PROFESSIONAL ADVICE
+            </h4>
             <p>
               We strongly recommend seeking independent financial or professional advice if
               you are unsure whether these trading activities are suitable for your
@@ -220,8 +233,10 @@ export default function Footer() {
             <p>For more information, please refer to our Risk Disclosure Notice.</p>
           </div>
 
-          <div className="enrise-footer__disclosure-block">
-            <h4 className="enrise-footer__disclosure-title">REGIONAL RESTRICTIONS</h4>
+          <div className="flex flex-col gap-[5px]">
+            <h4 className="m-0 mb-[3px] text-[10px] font-bold leading-[1.3] tracking-[0.04em] text-[#111827] uppercase">
+              REGIONAL RESTRICTIONS
+            </h4>
             <p>Our services are not available to residents of the following regions:</p>
             <p>
               United States of America, Canada, Japan, China, North Korea, Iran, and any
@@ -231,13 +246,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="enrise-footer__watermark" aria-hidden="true">
+        <div
+          className="mt-[34px] -mb-2 w-full text-center text-[clamp(64px,16.2vw,224px)] font-extrabold leading-[0.88] tracking-[0.05em] uppercase select-none pointer-events-none bg-[linear-gradient(180deg,#c6d6ee_0%,#d4e1f4_36%,rgba(232,240,252,0.45)_74%,rgba(255,255,255,0)_100%)] bg-clip-text text-transparent max-sm:mt-7 max-sm:text-[clamp(50px,18vw,96px)]"
+          aria-hidden="true"
+        >
           ENRISE
         </div>
       </div>
 
-      <div className="enrise-footer__bottom">
-        <p className="enrise-footer__copyright">
+      <div className="w-full bg-white pt-[18px] px-6 pb-[22px] text-center">
+        <p className="m-0 text-[9.5px] leading-[1.4] tracking-[0.06em] uppercase text-[#64748b] [&_strong]:font-bold [&_strong]:text-[#111827] [&_span]:font-medium">
           <strong>COPYRIGHT © 2026 ENRISE GLOBAL MARKETS.</strong>{' '}
           <span>ALL RIGHTS RESERVED.</span>
         </p>

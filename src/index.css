@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --enrise-primary: #1664ff;
   --enrise-primary-hover: #0e53e0;
@@ -24,36 +26,47 @@
   --enrise-rose-text: #b91c1c;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #111827;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  a {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+  }
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #ffffff;
-  color: #111827;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-button,
-input,
-select,
-textarea,
-a {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
+@keyframes enrise-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }

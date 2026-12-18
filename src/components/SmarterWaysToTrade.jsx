@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import './SmarterWaysToTrade.css'
 
 function CopyIcon() {
   return (
@@ -56,7 +55,7 @@ function BotIcon() {
 function TradingCoinsArtwork() {
   return (
     <svg
-      className="enrise-ways__artwork"
+      className="w-full h-auto block"
       viewBox="0 0 380 340"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -231,58 +230,76 @@ const SOLUTION_CARDS = [
 export default function SmarterWaysToTrade() {
   return (
     <section
-      className="enrise-ways"
+      className="w-full bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_88%,#f5f8fd_100%)] pt-24 px-8 pb-[104px] max-[960px]:py-16 max-[960px]:px-5 max-[960px]:pb-[72px]"
       aria-labelledby="smarter-ways-heading"
     >
-      <div className="enrise-ways__container">
-        <div className="enrise-ways__left">
-          <h2 id="smarter-ways-heading" className="enrise-ways__title">
+      <div className="w-full max-w-[1280px] mx-auto grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-16 items-start max-[960px]:grid-cols-1 max-[960px]:gap-10">
+        <div className="flex flex-col items-start text-left">
+          <h2
+            id="smarter-ways-heading"
+            className="m-0 mb-3 text-[clamp(32px,3.1vw,44px)] font-bold leading-[1.12] tracking-[-0.025em] text-[#0b0f19]"
+          >
             Smarter
             <br />
             Ways to Trade
           </h2>
 
-          <p className="enrise-ways__subtitle">
+          <p className="m-0 mb-[22px] text-[13.5px] font-normal leading-[1.5] text-[#4b5563]">
             Choose how much control, automation, or guidance you want.
           </p>
 
-          <div className="enrise-ways__actions">
-            <Link to="/open-account" className="enrise-ways__btn enrise-ways__btn--primary">
+          <div className="inline-flex items-center gap-[10px] flex-wrap">
+            <Link
+              to="/open-account"
+              className="inline-flex items-center justify-center h-10 px-[22px] rounded-[6px] text-[13px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] hover:-translate-y-px"
+            >
               Open Account
             </Link>
-            <Link to="/try-demo" className="enrise-ways__btn enrise-ways__btn--secondary">
+            <Link
+              to="/try-demo"
+              className="inline-flex items-center justify-center h-10 px-[22px] rounded-[6px] text-[13px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] shadow-[0_4px_12px_var(--enrise-btn-red-shadow)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)] hover:-translate-y-px"
+            >
               Try a Demo
             </Link>
           </div>
 
-          <div className="enrise-ways__visual">
+          <div className="mt-[34px] w-full max-w-[390px] max-[960px]:max-w-[340px] max-[960px]:mt-7">
             <TradingCoinsArtwork />
           </div>
         </div>
 
-        <div className="enrise-ways__right">
-          <div className="enrise-ways__cards">
+        <div className="flex flex-col items-start text-left">
+          <div className="w-full flex flex-col gap-4">
             {SOLUTION_CARDS.map((item) => {
               const Icon = item.icon
               return (
-                <article key={item.number} className="enrise-ways__card">
-                  <div className="enrise-ways__card-top">
-                    <div className="enrise-ways__icon-badge">
+                <article
+                  key={item.number}
+                  className="w-full bg-[#f5f8fc] border border-[#e6ebf3] rounded-xl pt-6 px-7 pb-[26px] flex flex-col transition-[border-color,box-shadow] duration-200 ease-in-out nth-[2]:bg-[#fef2f2] nth-[2]:border-[#fee2e2] hover:border-[#dbe6f6] hover:shadow-[0_8px_22px_rgba(22,100,255,0.06)] max-sm:pt-5 max-sm:px-5 max-sm:pb-[22px]"
+                >
+                  <div className="flex items-start justify-between mb-8 max-sm:mb-6">
+                    <div className="w-11 h-11 bg-white rounded-[10px] shadow-[0_2px_8px_rgba(15,23,42,0.04)] flex items-center justify-center">
                       <Icon />
                     </div>
-                    <span className="enrise-ways__step">{item.number}</span>
+                    <span className="text-[16px] font-medium leading-none text-[#c5cedd] tracking-[0.02em]">
+                      {item.number}
+                    </span>
                   </div>
 
-                  <div className="enrise-ways__card-body">
-                    <h3 className="enrise-ways__card-title">{item.title}</h3>
-                    <p className="enrise-ways__card-desc">{item.description}</p>
+                  <div className="flex flex-col">
+                    <h3 className="m-0 mb-[6px] text-[18px] font-bold leading-[1.3] tracking-[-0.01em] text-[#0b0f19]">
+                      {item.title}
+                    </h3>
+                    <p className="m-0 text-[13px] font-normal leading-[1.5] text-[#4b5563]">
+                      {item.description}
+                    </p>
                   </div>
                 </article>
               )
             })}
           </div>
 
-          <p className="enrise-ways__footnote">
+          <p className="mt-[26px] mx-0 mb-0 max-w-[410px] text-[14.5px] font-medium leading-[1.5] text-[#111827]">
             Each solution is designed to support different trading styles without
             unnecessary complexity.
           </p>

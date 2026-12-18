@@ -1,12 +1,11 @@
 import monitorScene from '../assets/monitor-scene.jpg'
 import bentoTiles from '../assets/bento-tiles.jpg'
 import { BrandLogoIcon } from './BrandLogo'
-import './ClearPathShowcase.css'
 
 function MiniChevron() {
   return (
     <svg
-      className="enrise-mini-chevron"
+      className="w-[0.95cqw] h-[0.95cqw]"
       viewBox="0 0 12 12"
       fill="none"
       aria-hidden="true"
@@ -25,66 +24,68 @@ function MiniChevron() {
 export default function ClearPathShowcase() {
   return (
     <section
-      className="enrise-clear-path"
+      className="w-full bg-[linear-gradient(180deg,#b8d3f2_0%,#c8def6_55%,#d6e6f8_100%)] overflow-hidden"
       aria-label="A Clear Path to Global Markets"
     >
-      <div className="enrise-clear-path__stage">
+      <div className="relative w-full aspect-video mx-auto overflow-hidden">
         <img
           src={monitorScene}
           alt="Desktop display showcasing ENRISE Global Markets platform"
-          className="enrise-clear-path__monitor-img"
+          className="w-full h-full block object-cover select-none pointer-events-none"
           loading="lazy"
         />
 
-        <div className="enrise-monitor-screen">
-          <div className="enrise-mini-nav">
-            <div className="enrise-mini-brand">
-              <BrandLogoIcon className="enrise-mini-brand__icon" alt="ENRISE CAPITAL" />
+        <div className="absolute top-[17.55%] left-[24.28%] w-[51.44%] h-[52.35%] bg-[#f9fafc] rounded-[2px] overflow-hidden flex flex-col [container-type:inline-size]">
+          <div className="w-full h-[7.4cqw] px-[3.2cqw] bg-white border-b border-[#eef1f5] flex items-center justify-between gap-[1.5cqw] shrink-0">
+            <div className="inline-flex items-center gap-[0.8cqw] shrink-0">
+              <BrandLogoIcon className="h-[3.1cqw] w-auto object-contain block" alt="ENRISE CAPITAL" />
             </div>
 
-            <div className="enrise-mini-links">
-              <span className="enrise-mini-link">Home</span>
-              <span className="enrise-mini-link enrise-mini-link--active">
+            <div className="flex items-center gap-[1.9cqw]">
+              <span className="inline-flex items-center gap-[0.3cqw] text-[1.08cqw] font-medium text-[#111827] whitespace-nowrap">
+                Home
+              </span>
+              <span className="inline-flex items-center gap-[0.3cqw] text-[1.08cqw] font-medium text-[#1664ff] whitespace-nowrap">
                 Why Enrise
               </span>
-              <span className="enrise-mini-link">
+              <span className="inline-flex items-center gap-[0.3cqw] text-[1.08cqw] font-medium text-[#111827] whitespace-nowrap">
                 About <MiniChevron />
               </span>
-              <span className="enrise-mini-link">
+              <span className="inline-flex items-center gap-[0.3cqw] text-[1.08cqw] font-medium text-[#111827] whitespace-nowrap">
                 Markets <MiniChevron />
               </span>
-              <span className="enrise-mini-link">
+              <span className="inline-flex items-center gap-[0.3cqw] text-[1.08cqw] font-medium text-[#111827] whitespace-nowrap">
                 Trading Platforms <MiniChevron />
               </span>
             </div>
 
-            <div className="enrise-mini-actions">
-              <span className="enrise-mini-btn enrise-mini-btn--demo">
+            <div className="flex items-center gap-[0.8cqw] shrink-0">
+              <span className="inline-flex items-center justify-center h-[2.9cqw] px-[1.4cqw] rounded-[0.55cqw] text-[1cqw] font-semibold leading-none whitespace-nowrap bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)]">
                 Try Demo
               </span>
-              <span className="enrise-mini-btn enrise-mini-btn--open">
+              <span className="inline-flex items-center justify-center h-[2.9cqw] px-[1.4cqw] rounded-[0.55cqw] text-[1cqw] font-semibold leading-none whitespace-nowrap bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)]">
                 Open Account
               </span>
             </div>
           </div>
 
-          <div className="enrise-monitor-body">
-            <h2 className="enrise-monitor-title">
+          <div className="flex-1 min-h-0 pt-[4.8cqw] px-[4cqw] pb-0 flex flex-col items-center text-center relative overflow-hidden">
+            <h2 className="m-0 mb-[1.6cqw] text-[4.55cqw] font-extrabold leading-[1.07] tracking-[-0.025em] text-[#0f141c]">
               A Clear Path
               <br />
               to Global Markets
             </h2>
 
-            <p className="enrise-monitor-subtitle">
+            <p className="m-0 max-w-[44cqw] text-[1.24cqw] font-normal leading-[1.55] text-[#4b5563]">
               Access a wide range of trading instruments through a single,
               streamlined environment designed for focus and control.
             </p>
 
-            <div className="enrise-monitor-visual">
+            <div className="flex-1 w-full min-h-0 flex items-end justify-center mt-[1.2cqw]">
               <img
                 src={bentoTiles}
                 alt="Modular trading instrument tiles"
-                className="enrise-monitor-tiles"
+                className="w-[68%] max-h-full object-contain object-bottom mix-blend-multiply translate-y-[10%] select-none"
                 loading="lazy"
               />
             </div>

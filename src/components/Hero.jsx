@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom'
 import heroBg from '../assets/hero-bg.jpg'
-import './Hero.css'
 
 function CandlestickIcon() {
   return (
     <svg
-      className="enrise-hero__eyebrow-icon"
+      className="shrink-0 text-[#1664ff]"
       width="12"
       height="12"
       viewBox="0 0 14 14"
@@ -32,40 +31,53 @@ function CandlestickIcon() {
 
 export default function Hero() {
   return (
-    <section id="home" className="enrise-hero" aria-label="Hero">
-      <div className="enrise-hero__backdrop" aria-hidden="true">
+    <section
+      id="home"
+      className="relative w-full min-h-[clamp(640px,56vw,860px)] overflow-hidden bg-[linear-gradient(180deg,#ecf2f9_0%,#f5f8fc_48%,#ffffff_100%)] flex flex-col items-center max-[1024px]:min-h-[clamp(560px,74vw,720px)] max-sm:min-h-[540px]"
+      aria-label="Hero"
+    >
+      <div
+        className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+        aria-hidden="true"
+      >
         <img
           src={heroBg}
           alt=""
-          className="enrise-hero__bg-image"
+          className="absolute left-1/2 bottom-0 -translate-x-1/2 w-full min-w-[1120px] max-w-none h-auto block object-cover object-bottom select-none max-[1024px]:min-w-[920px] max-sm:min-w-[680px]"
         />
-        <div className="enrise-hero__top-fade" />
+        <div className="absolute top-0 left-0 right-0 h-[36%] bg-[linear-gradient(180deg,rgba(238,243,250,0.92)_0%,rgba(241,246,252,0.45)_55%,rgba(241,246,252,0)_100%)]" />
       </div>
 
-      <div className="enrise-hero__container">
-        <div className="enrise-hero__content">
-          <p className="enrise-hero__eyebrow">
+      <div className="relative z-[1] w-full max-w-[1280px] mx-auto pt-[clamp(56px,6.2vw,94px)] px-6 pb-0 flex justify-center max-sm:pt-[46px] max-sm:px-[18px] max-sm:pb-0">
+        <div className="max-w-[720px] text-center flex flex-col items-center">
+          <p className="m-0 inline-flex items-center justify-center gap-[7px] text-[11px] font-bold tracking-[0.08em] leading-[1.2] text-[#1664ff] uppercase max-sm:text-[10px] max-sm:tracking-[0.07em]">
             <CandlestickIcon />
             <span>WELCOME TO ENRISE GLOBAL MARKETS</span>
           </p>
 
-          <h1 className="enrise-hero__title">
+          <h1 className="mt-[14px] mb-[18px] mx-0 text-[clamp(38px,4.75vw,66px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#11151c] max-sm:mt-3 max-sm:mb-[14px] max-sm:text-[36px]">
             Trade Globally
             <br />
             Without Borders
           </h1>
 
-          <p className="enrise-hero__subtitle">
+          <p className="m-0 mb-7 max-w-[540px] text-[15px] font-medium leading-[1.55] text-[#4b5563] max-sm:text-[14px] max-sm:mb-[22px]">
             Trade global markets in a calm, secure, and powerful environment built{' '}
-            <br className="enrise-hero__subtitle-break" />
+            <br className="max-sm:hidden" />
             for clarity, control, and lightning-fast execution.
           </p>
 
-          <div className="enrise-hero__actions">
-            <Link to="/open-account" className="enrise-hero__btn enrise-hero__btn--primary">
+          <div className="inline-flex items-center justify-center gap-3 flex-wrap max-sm:w-full max-sm:max-w-[320px]">
+            <Link
+              to="/open-account"
+              className="inline-flex items-center justify-center h-11 px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_14px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] hover:-translate-y-px max-sm:flex-1 max-sm:px-[18px]"
+            >
               Open Account
             </Link>
-            <Link to="/try-demo" className="enrise-hero__btn enrise-hero__btn--secondary">
+            <Link
+              to="/try-demo"
+              className="inline-flex items-center justify-center h-11 px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] shadow-[0_4px_14px_var(--enrise-btn-red-shadow)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)] hover:-translate-y-px max-sm:flex-1 max-sm:px-[18px]"
+            >
               Try a Demo
             </Link>
           </div>

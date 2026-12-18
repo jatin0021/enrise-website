@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import TrustTicker from '../components/TrustTicker'
 import FindYourTrading from '../components/FindYourTrading'
-import '../styles/Subpages.css'
 
 const FAQS = [
   {
@@ -38,13 +37,17 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="enrise-page">
-      <section className="enrise-subhero">
-        <div className="enrise-subhero__container enrise-subhero__container--centered">
-          <div className="enrise-subhero__content">
-            <span className="enrise-pill">CONTACT ENRISE GLOBAL MARKETS</span>
-            <h1 className="enrise-subhero__title">Dedicated Support, 24/5</h1>
-            <p className="enrise-subhero__subtitle">
+    <div className="w-full flex flex-col">
+      <section className="w-full bg-[linear-gradient(180deg,#fef2f2_0%,#f8fafd_42%,#ffffff_100%)] pt-[clamp(48px,6vw,84px)] px-8 pb-[clamp(44px,5vw,72px)] border-b border-[#edf1f7] max-sm:py-9 max-sm:px-5">
+        <div className="w-full max-w-[820px] mx-auto grid grid-cols-1 gap-12 items-center text-center max-[1024px]:gap-8">
+          <div className="flex flex-col items-center text-center">
+            <span className="inline-flex items-center gap-[6px] py-[6px] px-[14px] mb-4 bg-[#eaf1ff] text-[#1664ff] rounded-full text-[10.5px] font-bold leading-none tracking-[0.06em] uppercase">
+              CONTACT ENRISE GLOBAL MARKETS
+            </span>
+            <h1 className="m-0 mb-4 text-[clamp(32px,4vw,54px)] font-extrabold leading-[1.07] tracking-[-0.028em] text-[#0b0f19]">
+              Dedicated Support, 24/5
+            </h1>
+            <p className="m-0 mb-[26px] max-w-[560px] text-[clamp(14.5px,1.2vw,16px)] font-normal leading-[1.6] text-[#4b5563]">
               Have a question about accounts, platforms, spreads, or partnerships? Connect
               directly with our global support desk.
             </p>
@@ -52,73 +55,91 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="enrise-section">
-        <div className="enrise-section__container">
-          <div className="enrise-split-layout">
+      <section className="w-full py-[72px] px-8 bg-white max-sm:py-12 max-sm:px-5">
+        <div className="w-full max-w-[1280px] mx-auto">
+          <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-12 items-start max-[1024px]:grid-cols-1 max-[1024px]:gap-8">
             <div>
-              <div className="enrise-section__header">
-                <h2 className="enrise-section__title enrise-section__title--blue">
+              <div className="max-w-[720px] mb-10 text-left">
+                <h2 className="m-0 mb-3 text-[clamp(26px,2.8vw,38px)] font-bold leading-[1.15] tracking-[-0.02em] text-[#1664ff]">
                   Direct Channels
                 </h2>
-                <p className="enrise-section__desc">
+                <p className="m-0 text-[15px] font-normal leading-[1.6] text-[#4b5563]">
                   Choose the department that best fits your request for rapid assistance.
                 </p>
               </div>
 
-              <div className="enrise-cards-grid enrise-cards-grid--2">
-                <article className="enrise-info-card enrise-info-card--tinted">
-                  <div className="enrise-info-card__icon">01</div>
-                  <h3 className="enrise-info-card__title">Client Support</h3>
-                  <p className="enrise-info-card__copy">
+              <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">
+                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
+                    01
+                  </div>
+                  <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
+                    Client Support
+                  </h3>
+                  <p className="m-0 text-[13.5px] font-normal leading-[1.6] text-[#4b5563]">
                     Account onboarding, funding, and platform guidance 24 hours a day,
                     Monday through Friday.
                   </p>
                   <a
                     href="mailto:info@enriseglobalmarkets.com"
-                    className="enrise-info-card__link"
+                    className="mt-auto pt-4 text-[13px] font-semibold text-[#1664ff] no-underline inline-flex items-center gap-[5px] hover:underline"
                   >
                     info@enriseglobalmarkets.com
                   </a>
                 </article>
 
-                <article className="enrise-info-card enrise-info-card--tinted">
-                  <div className="enrise-info-card__icon">02</div>
-                  <h3 className="enrise-info-card__title">Partnerships & MAM</h3>
-                  <p className="enrise-info-card__copy">
+                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
+                    02
+                  </div>
+                  <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
+                    Partnerships & MAM
+                  </h3>
+                  <p className="m-0 text-[13.5px] font-normal leading-[1.6] text-[#4b5563]">
                     Introducing Brokers, affiliate programs, and institutional multi-account
                     solutions.
                   </p>
                   <a
                     href="mailto:partners@enriseglobalmarkets.com"
-                    className="enrise-info-card__link"
+                    className="mt-auto pt-4 text-[13px] font-semibold text-[#1664ff] no-underline inline-flex items-center gap-[5px] hover:underline"
                   >
                     partners@enriseglobalmarkets.com
                   </a>
                 </article>
 
-                <article className="enrise-info-card enrise-info-card--tinted">
-                  <div className="enrise-info-card__icon">03</div>
-                  <h3 className="enrise-info-card__title">Trading Desk</h3>
-                  <p className="enrise-info-card__copy">
+                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
+                    03
+                  </div>
+                  <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
+                    Trading Desk
+                  </h3>
+                  <p className="m-0 text-[13.5px] font-normal leading-[1.6] text-[#4b5563]">
                     Live order execution inquiries, API connectivity, and VPS hosting
                     assistance.
                   </p>
                 </article>
 
-                <article className="enrise-info-card enrise-info-card--tinted">
-                  <div className="enrise-info-card__icon">04</div>
-                  <h3 className="enrise-info-card__title">Compliance</h3>
-                  <p className="enrise-info-card__copy">
+                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
+                    04
+                  </div>
+                  <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
+                    Compliance
+                  </h3>
+                  <p className="m-0 text-[13.5px] font-normal leading-[1.6] text-[#4b5563]">
                     Regulatory verification, KYC documentation, and policy inquiries.
                   </p>
                 </article>
               </div>
             </div>
 
-            <div className="enrise-form-card">
+            <div className="bg-white border border-[#e2eaf6] rounded-[14px] py-[34px] px-8 shadow-[0_14px_34px_rgba(15,23,42,0.05)] text-left max-sm:py-6 max-sm:px-5">
               {submitted ? (
-                <div className="enrise-success-box">
-                  <span className="enrise-success-box__badge">MESSAGE RECEIVED</span>
+                <div className="py-7 px-6 rounded-xl bg-[#eefbf3] border border-[#bbf7d0] text-left [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:text-[20px] [&_h3]:font-bold [&_h3]:text-[#0b0f19] [&_p]:m-0 [&_p]:mb-[18px] [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-[#374151]">
+                  <span className="inline-flex py-[5px] px-3 rounded-full bg-[#1664ff] text-white text-[11px] font-bold tracking-[0.04em] mb-3">
+                    MESSAGE RECEIVED
+                  </span>
                   <h3>Thank you, {formState.fullName || 'Trader'}</h3>
                   <p>
                     Your inquiry under <strong>{formState.topic}</strong> has been logged
@@ -127,7 +148,7 @@ export default function ContactPage() {
                   </p>
                   <button
                     type="button"
-                    className="enrise-cta-primary"
+                    className="inline-flex items-center justify-center h-[42px] px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] hover:-translate-y-px max-sm:flex-1"
                     onClick={() => {
                       setSubmitted(false)
                       setFormState({
@@ -143,14 +164,19 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <>
-                  <h2 className="enrise-form-card__title">Send Us a Message</h2>
-                  <p className="enrise-form-card__sub">
+                  <h2 className="m-0 mb-[6px] text-[22px] font-bold text-[#0b0f19]">
+                    Send Us a Message
+                  </h2>
+                  <p className="m-0 mb-6 text-[13.5px] text-[#4b5563] leading-[1.5]">
                     Fill out the form below and an Enrise specialist will respond promptly.
                   </p>
 
-                  <form className="enrise-form" onSubmit={handleSubmit}>
-                    <div className="enrise-form-row">
-                      <div className="enrise-field">
+                  <form
+                    className="flex flex-col gap-4 [&_label]:text-[12.5px] [&_label]:font-semibold [&_label]:text-[#1f2937] [&_input]:w-full [&_input]:py-[11px] [&_input]:px-[13px] [&_input]:border [&_input]:border-[#dbe4f2] [&_input]:rounded-lg [&_input]:bg-white [&_input]:text-[13.5px] [&_input]:text-[#111827] [&_input]:outline-none [&_input]:transition-[border-color,box-shadow] [&_input]:duration-[160ms] [&_input]:focus:border-[#1664ff] [&_input]:focus:shadow-[0_0_0_3px_rgba(22,100,255,0.12)] [&_select]:w-full [&_select]:py-[11px] [&_select]:px-[13px] [&_select]:border [&_select]:border-[#dbe4f2] [&_select]:rounded-lg [&_select]:bg-white [&_select]:text-[13.5px] [&_select]:text-[#111827] [&_select]:outline-none [&_select]:transition-[border-color,box-shadow] [&_select]:duration-[160ms] [&_select]:focus:border-[#1664ff] [&_select]:focus:shadow-[0_0_0_3px_rgba(22,100,255,0.12)] [&_textarea]:w-full [&_textarea]:py-[11px] [&_textarea]:px-[13px] [&_textarea]:border [&_textarea]:border-[#dbe4f2] [&_textarea]:rounded-lg [&_textarea]:bg-white [&_textarea]:text-[13.5px] [&_textarea]:text-[#111827] [&_textarea]:outline-none [&_textarea]:transition-[border-color,box-shadow] [&_textarea]:duration-[160ms] [&_textarea]:focus:border-[#1664ff] [&_textarea]:focus:shadow-[0_0_0_3px_rgba(22,100,255,0.12)]"
+                    onSubmit={handleSubmit}
+                  >
+                    <div className="grid grid-cols-2 gap-[14px] max-sm:grid-cols-1">
+                      <div className="flex flex-col gap-[6px] text-left">
                         <label htmlFor="contact-name">Full Name</label>
                         <input
                           id="contact-name"
@@ -164,7 +190,7 @@ export default function ContactPage() {
                         />
                       </div>
 
-                      <div className="enrise-field">
+                      <div className="flex flex-col gap-[6px] text-left">
                         <label htmlFor="contact-email">Email Address</label>
                         <input
                           id="contact-email"
@@ -179,7 +205,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="enrise-field">
+                    <div className="flex flex-col gap-[6px] text-left">
                       <label htmlFor="contact-topic">Department / Topic</label>
                       <select
                         id="contact-topic"
@@ -196,7 +222,7 @@ export default function ContactPage() {
                       </select>
                     </div>
 
-                    <div className="enrise-field">
+                    <div className="flex flex-col gap-[6px] text-left">
                       <label htmlFor="contact-message">How can we help?</label>
                       <textarea
                         id="contact-message"
@@ -210,7 +236,10 @@ export default function ContactPage() {
                       />
                     </div>
 
-                    <button type="submit" className="enrise-form-submit">
+                    <button
+                      type="submit"
+                      className="w-full h-11 border-none rounded-lg bg-[var(--enrise-btn-green)] text-white text-[14px] font-bold cursor-pointer shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] transition-[background-color,transform] duration-[180ms] ease-in-out hover:bg-[var(--enrise-btn-green-hover)] hover:-translate-y-px"
+                    >
                       Send Message
                     </button>
                   </form>
@@ -221,28 +250,39 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="enrise-section enrise-section--soft">
-        <div className="enrise-section__container">
-          <div className="enrise-section__header">
-            <span className="enrise-pill">FREQUENTLY ASKED QUESTIONS</span>
-            <h2 className="enrise-section__title">Quick Answers</h2>
+      <section className="w-full py-[72px] px-8 bg-[#f7f9fc] max-sm:py-12 max-sm:px-5">
+        <div className="w-full max-w-[1280px] mx-auto">
+          <div className="max-w-[720px] mb-10 text-left">
+            <span className="inline-flex items-center gap-[6px] py-[6px] px-[14px] mb-4 bg-[#eaf1ff] text-[#1664ff] rounded-full text-[10.5px] font-bold leading-none tracking-[0.06em] uppercase">
+              FREQUENTLY ASKED QUESTIONS
+            </span>
+            <h2 className="m-0 mb-3 text-[clamp(26px,2.8vw,38px)] font-bold leading-[1.15] tracking-[-0.02em] text-[#0b0f19]">
+              Quick Answers
+            </h2>
           </div>
 
-          <div className="enrise-faq-list">
+          <div className="flex flex-col gap-3">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx
               return (
-                <div key={faq.q} className="enrise-faq-item">
+                <div
+                  key={faq.q}
+                  className="bg-white border border-[#e2eaf6] rounded-[10px] overflow-hidden text-left"
+                >
                   <button
                     type="button"
-                    className="enrise-faq-trigger"
+                    className="w-full py-[18px] px-[22px] bg-transparent border-none flex items-center justify-between gap-4 text-[15px] font-semibold text-[#0b0f19] text-left cursor-pointer"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                   >
                     <span>{faq.q}</span>
                     <span>{isOpen ? '−' : '+'}</span>
                   </button>
-                  {isOpen && <div className="enrise-faq-answer">{faq.a}</div>}
+                  {isOpen && (
+                    <div className="pt-0 px-[22px] pb-[18px] text-[13.5px] leading-[1.6] text-[#4b5563]">
+                      {faq.a}
+                    </div>
+                  )}
                 </div>
               )
             })}

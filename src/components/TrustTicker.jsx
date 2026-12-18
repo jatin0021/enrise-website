@@ -1,5 +1,3 @@
-import './TrustTicker.css'
-
 const TRUST_ITEMS = [
   'Secure infrastructure',
   'Transparent policies',
@@ -9,7 +7,7 @@ const TRUST_ITEMS = [
 function CheckIcon() {
   return (
     <svg
-      className="enrise-ticker__check"
+      className="shrink-0"
       width="14"
       height="14"
       viewBox="0 0 16 16"
@@ -29,12 +27,18 @@ function CheckIcon() {
 
 function TickerGroup({ keyPrefix }) {
   return (
-    <div className="enrise-ticker__group">
+    <div className="flex items-center shrink-0">
       {TRUST_ITEMS.map((item, idx) => (
-        <span key={`${keyPrefix}-${idx}`} className="enrise-ticker__item">
+        <span
+          key={`${keyPrefix}-${idx}`}
+          className="inline-flex items-center gap-2 pl-[26px] text-[13px] font-medium text-[#111827] whitespace-nowrap"
+        >
           <CheckIcon />
           <span>{item}</span>
-          <span className="enrise-ticker__divider" aria-hidden="true" />
+          <span
+            className="inline-block w-px h-4 ml-[18px] bg-[#e5e7eb]"
+            aria-hidden="true"
+          />
         </span>
       ))}
     </div>
@@ -43,8 +47,11 @@ function TickerGroup({ keyPrefix }) {
 
 export default function TrustTicker() {
   return (
-    <div className="enrise-ticker" aria-label="Platform Trust Highlights">
-      <div className="enrise-ticker__track">
+    <div
+      className="group w-full h-[54px] bg-white border-t border-b border-[#edf1f7] overflow-hidden flex items-center"
+      aria-label="Platform Trust Highlights"
+    >
+      <div className="flex items-center w-max animate-[enrise-marquee_28s_linear_infinite] group-hover:[animation-play-state:paused]">
         <TickerGroup keyPrefix="a" />
         <TickerGroup keyPrefix="b" />
         <TickerGroup keyPrefix="c" />

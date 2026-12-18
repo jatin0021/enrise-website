@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import monitorScene from '../assets/monitor-scene.jpg'
 import { BrandLogoIcon } from './BrandLogo'
-import './TradingDevicePreview.css'
 
 const CHART_SERIES = {
   '15M': {
@@ -102,7 +101,7 @@ function TradingGraphSvg({ timeframe, compact = false }) {
 
   return (
     <svg
-      className="enrise-chart-svg"
+      className="w-full h-full block"
       viewBox="0 0 250 142"
       preserveAspectRatio="none"
       aria-hidden="true"
@@ -202,34 +201,47 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
 
   if (platformId === 'mobile') {
     return (
-      <div className="enrise-mobile-stage">
-        <div className="enrise-phone">
-          <div className="enrise-phone__notch" aria-hidden="true" />
-          <div className="enrise-phone__screen">
-            <div className="enrise-phone__status">
+      <div className="w-full flex items-center justify-center py-2 px-0">
+        <div className="relative w-full max-w-[288px] bg-[linear-gradient(145deg,#1f2937_0%,#0b0f19_100%)] rounded-[38px] p-3 shadow-[0_24px_48px_rgba(15,23,42,0.18),inset_0_0_0_2px_rgba(255,255,255,0.12)]">
+          <div
+            className="absolute top-5 left-1/2 -translate-x-1/2 w-[78px] h-[18px] bg-[#0b0f19] rounded-full z-[3]"
+            aria-hidden="true"
+          />
+          <div className="bg-[#f8fafd] rounded-[28px] pt-[14px] px-4 pb-4 flex flex-col gap-3 overflow-hidden">
+            <div className="flex items-center justify-between text-[10.5px] font-bold text-[#111827] pt-0 px-1 pb-1">
               <span>9:41</span>
-              <span className="enrise-phone__brand">ENRISE</span>
+              <span className="opacity-0">ENRISE</span>
               <span>5G</span>
             </div>
 
-            <div className="enrise-phone__pair-header">
+            <div className="flex items-start justify-between text-left pt-[2px]">
               <div>
-                <div className="enrise-phone__symbol">{pair.symbol}</div>
-                <div className="enrise-phone__sub">Live Market Feed</div>
+                <div className="text-[16px] font-extrabold text-[#0b0f19] leading-[1.15]">
+                  {pair.symbol}
+                </div>
+                <div className="text-[10.5px] font-medium text-[#64748b] mt-[2px]">
+                  Live Market Feed
+                </div>
               </div>
-              <div className="enrise-phone__price-col">
-                <div className="enrise-phone__price">{pair.price}</div>
-                <span className="enrise-phone__chg">{pair.change}</span>
+              <div className="text-right">
+                <div className="text-[16px] font-extrabold text-[#1664ff] leading-[1.15]">
+                  {pair.price}
+                </div>
+                <span className="inline-block mt-[2px] py-[2px] px-[7px] rounded-full bg-[#e6f4ea] text-[#137333] text-[10px] font-bold">
+                  {pair.change}
+                </span>
               </div>
             </div>
 
-            <div className="enrise-phone__tf-row">
+            <div className="grid grid-cols-4 gap-[6px] bg-[#edf2fa] p-[3px] rounded-lg">
               {Object.keys(CHART_SERIES).map((tf) => (
                 <button
                   key={tf}
                   type="button"
-                  className={`enrise-phone__tf ${
-                    timeframe === tf ? 'enrise-phone__tf--active' : ''
+                  className={`border-none py-[5px] px-0 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
+                    timeframe === tf
+                      ? 'bg-white text-[var(--enrise-btn-green)] shadow-[0_1px_3px_rgba(15,23,42,0.08)]'
+                      : 'bg-transparent text-[#64748b]'
                   }`}
                   onClick={() => setTimeframe(tf)}
                 >
@@ -238,11 +250,11 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
               ))}
             </div>
 
-            <div className="enrise-phone__chart-box">
+            <div className="h-[156px] bg-white border border-[#e6edf7] rounded-xl pt-[10px] px-2 pb-[6px]">
               <TradingGraphSvg timeframe={timeframe} compact />
             </div>
 
-            <div className="enrise-phone__metrics">
+            <div className="grid grid-cols-3 gap-2 bg-white border border-[#e6edf7] rounded-[10px] py-[9px] px-[10px] text-center [&_span]:block [&_span]:text-[10px] [&_span]:text-[#64748b] [&_span]:font-medium [&_strong]:block [&_strong]:text-[11.5px] [&_strong]:text-[#0b0f19] [&_strong]:font-bold [&_strong]:mt-[2px]">
               <div>
                 <span>Spread</span>
                 <strong>0.0</strong>
@@ -257,12 +269,12 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
               </div>
             </div>
 
-            <div className="enrise-phone__trade-btns">
-              <div className="enrise-phone__order enrise-phone__order--sell">
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-[10px] py-[9px] px-2 flex flex-col items-center leading-[1.2] bg-[var(--enrise-btn-red)] border border-[var(--enrise-btn-red)] text-white [&_span]:text-[10px] [&_span]:font-bold [&_strong]:text-[12px] [&_strong]:font-bold [&_strong]:mt-[2px]">
                 <span>SELL</span>
                 <strong>{pair.bid}</strong>
               </div>
-              <div className="enrise-phone__order enrise-phone__order--buy">
+              <div className="rounded-[10px] py-[9px] px-2 flex flex-col items-center leading-[1.2] bg-[var(--enrise-btn-green)] border border-[var(--enrise-btn-green)] text-white [&_span]:text-[10px] [&_span]:font-bold [&_strong]:text-[12px] [&_strong]:font-bold [&_strong]:mt-[2px]">
                 <span>BUY</span>
                 <strong>{pair.ask}</strong>
               </div>
@@ -274,33 +286,40 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
   }
 
   return (
-    <div className="enrise-desktop-stage">
+    <div className="relative w-full max-w-[560px] aspect-video rounded-xl overflow-hidden shadow-[0_16px_38px_rgba(20,60,130,0.1)]">
       <img
         src={monitorScene}
         alt="Desktop trading terminal with live candlestick graph"
-        className="enrise-desktop-stage__img"
+        className="w-full h-full block object-cover select-none pointer-events-none"
       />
 
-      <div className="enrise-desktop-screen">
+      <div className="absolute top-[17.55%] left-[24.28%] w-[51.44%] h-[52.35%] bg-[#f8fafd] rounded-[2px] overflow-hidden flex flex-col [container-type:inline-size]">
         {/* Top Terminal Bar */}
-        <div className="enrise-term-bar">
-          <div className="enrise-term-brand">
-            <BrandLogoIcon className="enrise-term-brand__icon" alt="ENRISE CAPITAL" />
+        <div className="h-[11cqw] px-[2.6cqw] bg-white border-b border-[#e6edf7] flex items-center justify-between gap-[1.5cqw] shrink-0">
+          <div className="inline-flex items-center gap-[1cqw] text-[2.3cqw] font-extrabold text-[#0b0f19] tracking-[0.02em]">
+            <BrandLogoIcon
+              className="h-[4cqw] w-auto object-contain block"
+              alt="ENRISE CAPITAL"
+            />
           </div>
 
-          <div className="enrise-term-pair">
-            <strong>{pair.symbol}</strong>
-            <span className="enrise-term-price">{pair.price}</span>
-            <span className="enrise-term-chg">{pair.change}</span>
+          <div className="inline-flex items-center gap-[1.4cqw] text-[2.2cqw]">
+            <strong className="font-bold text-[#0b0f19]">{pair.symbol}</strong>
+            <span className="font-semibold text-[#1664ff]">{pair.price}</span>
+            <span className="py-[0.4cqw] px-[1.1cqw] rounded-full bg-[#e6f4ea] text-[#137333] text-[1.8cqw] font-bold">
+              {pair.change}
+            </span>
           </div>
 
-          <div className="enrise-term-tfs">
+          <div className="inline-flex items-center gap-[0.6cqw]">
             {Object.keys(CHART_SERIES).map((tf) => (
               <button
                 key={tf}
                 type="button"
-                className={`enrise-term-tf ${
-                  timeframe === tf ? 'enrise-term-tf--active' : ''
+                className={`border-none py-[0.6cqw] px-[1.1cqw] rounded-[0.7cqw] text-[1.8cqw] font-semibold cursor-pointer ${
+                  timeframe === tf
+                    ? 'bg-[var(--enrise-btn-green-soft)] text-[var(--enrise-btn-green)]'
+                    : 'bg-transparent text-[#64748b]'
                 }`}
                 onClick={() => setTimeframe(tf)}
               >
@@ -311,9 +330,9 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
         </div>
 
         {/* Main Terminal Workspace: Chart + Watchlist/Order Ticket */}
-        <div className="enrise-term-grid">
-          <div className="enrise-term-chart">
-            <div className="enrise-term-chart__overlay">
+        <div className="flex-1 min-h-0 grid grid-cols-[1.65fr_0.95fr] gap-[1.6cqw] p-[1.8cqw]">
+          <div className="relative bg-white border border-[#e6edf7] rounded-[1.2cqw] pt-[3.4cqw] px-[1.2cqw] pb-[1cqw] flex flex-col min-h-0">
+            <div className="absolute top-[1.2cqw] left-[1.8cqw] flex gap-[1.6cqw] text-[1.7cqw] font-semibold text-[#64748b]">
               <span>EMA(20)</span>
               <span>Volume</span>
               <span>{timeframe}</span>
@@ -321,11 +340,16 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
             <TradingGraphSvg timeframe={timeframe} />
           </div>
 
-          <aside className="enrise-term-side">
-            <div className="enrise-term-side__title">Market Watch</div>
-            <div className="enrise-term-watchlist">
+          <aside className="bg-white border border-[#e6edf7] rounded-[1.2cqw] p-[1.6cqw] flex flex-col justify-between min-h-0">
+            <div className="text-[1.9cqw] font-bold text-[#0b0f19] text-left mb-[1cqw]">
+              Market Watch
+            </div>
+            <div className="flex flex-col gap-[1cqw]">
               {WATCHLIST.map((item) => (
-                <div key={item.sym} className="enrise-term-watch-row">
+                <div
+                  key={item.sym}
+                  className="grid grid-cols-[1.2fr_1fr_auto] items-center gap-[0.8cqw] text-[1.65cqw] text-left [&_span]:font-semibold [&_span]:text-[#1f2937] [&_strong]:font-semibold [&_strong]:text-[#0b0f19] [&_em]:not-italic [&_em]:font-semibold [&_em]:text-[#137333]"
+                >
                   <span>{item.sym}</span>
                   <strong>{item.val}</strong>
                   <em>{item.chg}</em>
@@ -333,12 +357,12 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
               ))}
             </div>
 
-            <div className="enrise-term-ticket">
-              <div className="enrise-term-btn enrise-term-btn--sell">
+            <div className="grid grid-cols-2 gap-[1cqw] mt-[1.2cqw]">
+              <div className="py-[1.1cqw] px-[0.8cqw] rounded-[0.9cqw] flex flex-col items-center leading-[1.2] bg-[var(--enrise-btn-red)] border border-[var(--enrise-btn-red)] text-white [&_span]:text-[1.45cqw] [&_span]:font-bold [&_strong]:text-[1.75cqw] [&_strong]:font-bold">
                 <span>SELL</span>
                 <strong>{pair.bid}</strong>
               </div>
-              <div className="enrise-term-btn enrise-term-btn--buy">
+              <div className="py-[1.1cqw] px-[0.8cqw] rounded-[0.9cqw] flex flex-col items-center leading-[1.2] bg-[var(--enrise-btn-green)] border border-[var(--enrise-btn-green)] text-white [&_span]:text-[1.45cqw] [&_span]:font-bold [&_strong]:text-[1.75cqw] [&_strong]:font-bold">
                 <span>BUY</span>
                 <strong>{pair.ask}</strong>
               </div>
