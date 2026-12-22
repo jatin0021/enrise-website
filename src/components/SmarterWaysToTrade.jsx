@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { CRM_PORTAL_URL } from '../data/enriseData'
+import Reveal from './Reveal'
 
 function CopyIcon() {
   return (
@@ -234,7 +235,7 @@ export default function SmarterWaysToTrade() {
       aria-labelledby="smarter-ways-heading"
     >
       <div className="w-full max-w-[1280px] mx-auto grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-16 items-start max-[960px]:grid-cols-1 max-[960px]:gap-10">
-        <div className="flex flex-col items-start text-left">
+        <Reveal className="flex flex-col items-start text-left">
           <h2
             id="smarter-ways-heading"
             className="m-0 mb-3 text-[clamp(32px,3.1vw,44px)] font-bold leading-[1.12] tracking-[-0.025em] text-[#0b0f19]"
@@ -249,52 +250,59 @@ export default function SmarterWaysToTrade() {
           </p>
 
           <div className="inline-flex items-center gap-[10px] flex-wrap">
-            <Link
-              to="/open-account"
-              className="inline-flex items-center justify-center h-10 px-[22px] rounded-[6px] text-[13px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] hover:-translate-y-px"
+            <a
+              href={CRM_PORTAL_URL}
+              rel="noopener"
+              className="inline-flex items-center justify-center h-10 px-[22px] rounded-[6px] text-[13px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] active:scale-[0.985]"
             >
               Open Account
-            </Link>
-            <Link
-              to="/try-demo"
-              className="inline-flex items-center justify-center h-10 px-[22px] rounded-[6px] text-[13px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] shadow-[0_4px_12px_var(--enrise-btn-red-shadow)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)] hover:-translate-y-px"
+            </a>
+            <a
+              href={CRM_PORTAL_URL}
+              rel="noopener"
+              className="inline-flex items-center justify-center h-10 px-[22px] rounded-[6px] text-[13px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] shadow-[0_4px_12px_var(--enrise-btn-red-shadow)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)] active:scale-[0.985]"
             >
               Try a Demo
-            </Link>
+            </a>
           </div>
 
           <div className="mt-[34px] w-full max-w-[390px] max-[960px]:max-w-[340px] max-[960px]:mt-7">
             <TradingCoinsArtwork />
           </div>
-        </div>
+        </Reveal>
 
         <div className="flex flex-col items-start text-left">
           <div className="w-full flex flex-col gap-4">
-            {SOLUTION_CARDS.map((item) => {
+            {SOLUTION_CARDS.map((item, idx) => {
               const Icon = item.icon
               return (
-                <article
-                  key={item.number}
-                  className="w-full bg-[#f5f8fc] border border-[#e6ebf3] rounded-xl pt-6 px-7 pb-[26px] flex flex-col transition-[border-color,box-shadow] duration-200 ease-in-out nth-[2]:bg-[#fef2f2] nth-[2]:border-[#fee2e2] hover:border-[#dbe6f6] hover:shadow-[0_8px_22px_rgba(22,100,255,0.06)] max-sm:pt-5 max-sm:px-5 max-sm:pb-[22px]"
-                >
-                  <div className="flex items-start justify-between mb-8 max-sm:mb-6">
-                    <div className="w-11 h-11 bg-white rounded-[10px] shadow-[0_2px_8px_rgba(15,23,42,0.04)] flex items-center justify-center">
-                      <Icon />
+                <Reveal key={item.number} delay={idx * 60}>
+                  <article
+                    className={`w-full border rounded-xl pt-6 px-7 pb-[26px] flex flex-col transition-[border-color,box-shadow] duration-[180ms] ease-out hover:border-[#dbe6f6] hover:shadow-[0_8px_22px_rgba(22,100,255,0.06)] max-sm:pt-5 max-sm:px-5 max-sm:pb-[22px] ${
+                      idx === 1
+                        ? 'bg-[#fef2f2] border-[#fee2e2]'
+                        : 'bg-[#f5f8fc] border-[#e6ebf3]'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between mb-8 max-sm:mb-6">
+                      <div className="w-11 h-11 bg-white rounded-[10px] shadow-[0_2px_8px_rgba(15,23,42,0.04)] flex items-center justify-center">
+                        <Icon />
+                      </div>
+                      <span className="tabular-nums text-[16px] font-medium leading-none text-[#c5cedd] tracking-[0.02em]">
+                        {item.number}
+                      </span>
                     </div>
-                    <span className="text-[16px] font-medium leading-none text-[#c5cedd] tracking-[0.02em]">
-                      {item.number}
-                    </span>
-                  </div>
 
-                  <div className="flex flex-col">
-                    <h3 className="m-0 mb-[6px] text-[18px] font-bold leading-[1.3] tracking-[-0.01em] text-[#0b0f19]">
-                      {item.title}
-                    </h3>
-                    <p className="m-0 text-[13px] font-normal leading-[1.5] text-[#4b5563]">
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
+                    <div className="flex flex-col">
+                      <h3 className="m-0 mb-[6px] text-[18px] font-bold leading-[1.3] tracking-[-0.01em] text-[#0b0f19]">
+                        {item.title}
+                      </h3>
+                      <p className="m-0 text-[13px] font-normal leading-[1.5] text-[#4b5563]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
               )
             })}
           </div>

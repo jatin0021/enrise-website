@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { BrandLogoIcon } from './BrandLogo'
+import { CRM_PORTAL_URL } from '../data/enriseData'
 
 const DROPDOWN_ITEMS = {
   About: [
@@ -46,6 +47,41 @@ function ChevronDownIcon({ isOpen }) {
   )
 }
 
+function LoginIcon() {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M15 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21H15"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 17L15 12L10 7"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M15 12H3"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function BrandLogo({ onNavigate }) {
   return (
     <Link
@@ -75,7 +111,17 @@ export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState(null)
+  const [scrolled, setScrolled] = useState(false)
   const navRef = useRef(null)
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 8)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     function handleOutsideClick(event) {
@@ -110,7 +156,11 @@ export default function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-[100] w-full bg-white border-b border-[#eceff4] shadow-[0_1px_3px_rgba(15,23,42,0.03)]"
+      className={`sticky top-0 z-[100] w-full bg-white/95 backdrop-blur-sm border-b transition-[border-color,box-shadow] duration-200 ease-out ${
+        scrolled
+          ? 'border-[#e2e8f0] shadow-[0_6px_20px_rgba(15,23,42,0.06)]'
+          : 'border-[#eceff4] shadow-[0_1px_3px_rgba(15,23,42,0.03)]'
+      }`}
       ref={navRef}
     >
       <div className="max-w-[1320px] h-[76px] mx-auto px-8 flex items-center justify-between gap-6 max-[1024px]:px-5 max-[1024px]:h-[70px]">
@@ -166,7 +216,7 @@ export default function Navbar() {
 
                 {isOpen && (
                   <div
-                    className="absolute top-full left-0 min-w-[210px] p-2 bg-white border border-[#e5e7eb] rounded-[10px] shadow-[0_12px_30px_rgba(15,23,42,0.08)] flex flex-col gap-[2px] z-[120]"
+                    className="enrise-menu-enter absolute top-full left-0 min-w-[210px] p-2 bg-white border border-[#e5e7eb] rounded-[10px] shadow-[0_12px_30px_rgba(15,23,42,0.08)] flex flex-col gap-[2px] z-[120]"
                     role="menu"
                   >
                     {items.map((item) => (
@@ -190,20 +240,23 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3 shrink-0 max-[1024px]:hidden">
-          <Link
-            to="/try-demo"
-            className="inline-flex items-center justify-center h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)]"
+          <a
+            href={CRM_PORTAL_URL}
+            rel="noopener"
+            className="inline-flex items-center justify-center gap-2 h-[42px] px-[18px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[color,background-color,border-color,transform] duration-[150ms] ease-out bg-white text-[#111827] border border-[#dce4f0] hover:border-[#1664ff] hover:text-[#1664ff] hover:bg-[#f5f8ff] active:scale-[0.985]"
             onClick={closeMenus}
           >
-            Try Demo
-          </Link>
-          <Link
-            to="/open-account"
-            className="inline-flex items-center justify-center h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)]"
+            <LoginIcon />
+            <span>Login</span>
+          </a>
+          <a
+            href={CRM_PORTAL_URL}
+            rel="noopener"
+            className="inline-flex items-center justify-center h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] active:scale-[0.985]"
             onClick={closeMenus}
           >
             Open Account
-          </Link>
+          </a>
         </div>
 
         <button
@@ -224,7 +277,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="hidden max-[1024px]:block bg-white border-t border-[#eceff4] pt-4 px-5 pb-6 shadow-[0_12px_24px_rgba(15,23,42,0.06)]">
+        <div className="enrise-menu-enter hidden max-[1024px]:block bg-white border-t border-[#eceff4] pt-4 px-5 pb-6 shadow-[0_12px_24px_rgba(15,23,42,0.06)]">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             <Link
               to="/"
@@ -286,20 +339,23 @@ export default function Navbar() {
           </nav>
 
           <div className="grid grid-cols-2 gap-[10px] mt-[18px]">
-            <Link
-              to="/try-demo"
-              className="inline-flex items-center justify-center w-full h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)]"
+            <a
+              href={CRM_PORTAL_URL}
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 w-full h-[42px] px-[18px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[color,background-color,border-color,transform] duration-[150ms] ease-out bg-white text-[#111827] border border-[#dce4f0] hover:border-[#1664ff] hover:text-[#1664ff] hover:bg-[#f5f8ff] active:scale-[0.985]"
               onClick={closeMenus}
             >
-              Try Demo
-            </Link>
-            <Link
-              to="/open-account"
-              className="inline-flex items-center justify-center w-full h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)]"
+              <LoginIcon />
+              <span>Login</span>
+            </a>
+            <a
+              href={CRM_PORTAL_URL}
+              rel="noopener"
+              className="inline-flex items-center justify-center w-full h-[42px] px-[22px] rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] active:scale-[0.985]"
               onClick={closeMenus}
             >
               Open Account
-            </Link>
+            </a>
           </div>
         </div>
       )}

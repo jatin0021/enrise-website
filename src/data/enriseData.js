@@ -1,9 +1,39 @@
-import forexImg from '../assets/markets/forex.jpg'
-import indicesImg from '../assets/markets/indices.jpg'
-import commoditiesImg from '../assets/markets/commodities.jpg'
-import etfsImg from '../assets/markets/etfs.jpg'
-import stocksImg from '../assets/markets/stocks.jpg'
-import cryptoImg from '../assets/markets/crypto.jpg'
+import forexImg from '../assets/markets/forex.webp'
+import indicesImg from '../assets/markets/indices.webp'
+import commoditiesImg from '../assets/markets/commodities.webp'
+import etfsImg from '../assets/markets/etfs.webp'
+import stocksImg from '../assets/markets/stocks.webp'
+import cryptoImg from '../assets/markets/crypto.webp'
+
+export const SITE_URL = 'https://enrisecapital.com'
+export const CRM_PORTAL_URL = 'https://portal.enrisecapital.com/'
+
+export const SOCIAL_PROFILES = {
+  facebook: '',
+  youtube: '',
+  x: '',
+  whatsapp: '',
+  telegram: '',
+}
+
+export const CONTACT_FAQS = [
+  {
+    q: 'How quickly can I open and verify an Enrise trading account?',
+    a: 'Demo accounts are provisioned immediately in under 60 seconds. Live accounts typically complete digital identity verification within a few minutes once documents are submitted.',
+  },
+  {
+    q: 'What is the minimum deposit required to start trading?',
+    a: 'You can open a Standard account starting from $100 or a Raw ECN account from $200, with flexible base currency options.',
+  },
+  {
+    q: 'Which trading platforms does Enrise Global Markets support?',
+    a: 'All accounts connect seamlessly with MetaTrader 5 (MT5), MetaTrader 4 (MT4), Enrise WebTrader, and our iOS & Android Mobile App.',
+  },
+  {
+    q: 'How do I reach the Trading & Partnerships Desk?',
+    a: 'Use the inquiry form on this page or email info@enriseglobalmarkets.com for client support, IB/affiliate partnerships, or institutional onboarding.',
+  },
+]
 
 export const MARKETS_DATA = {
   forex: {

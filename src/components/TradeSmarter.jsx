@@ -1,3 +1,5 @@
+import Reveal from './Reveal'
+
 export default function TradeSmarter() {
   return (
     <section
@@ -5,7 +7,7 @@ export default function TradeSmarter() {
       className="w-full bg-[#f5f8fc] px-6 pt-[72px] pb-[86px] max-md:px-5 max-md:pt-9 max-md:pb-[72px]"
       aria-labelledby="trade-smarter-heading"
     >
-      <div className="w-full max-w-[820px] mx-auto text-left">
+      <Reveal className="w-full max-w-[820px] mx-auto text-left">
         <h2
           id="trade-smarter-heading"
           className="m-0 mb-[26px] text-[clamp(32px,3.35vw,48px)] font-medium leading-[1.15] tracking-[-0.02em] text-[#1664ff] max-md:mb-[18px]"
@@ -22,7 +24,7 @@ export default function TradeSmarter() {
           professional, Enrise delivers a seamless trading experience designed for long-term
           success.
         </p>
-      </div>
+      </Reveal>
     </section>
   )
 }

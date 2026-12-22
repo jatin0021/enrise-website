@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CRM_PORTAL_URL, SOCIAL_PROFILES } from '../data/enriseData'
 
 const FOOTER_COLUMNS = [
   {
@@ -8,7 +9,7 @@ const FOOTER_COLUMNS = [
       { label: 'Why Enrise', to: '/why-enrise' },
       { label: 'Partnerships', to: '/about/global-presence' },
       { label: 'Contact Us', to: '/contact' },
-      { label: 'FAQs', to: '/contact' },
+      { label: 'FAQs', to: '/contact#faqs' },
     ],
   },
   {
@@ -30,8 +31,8 @@ const FOOTER_COLUMNS = [
       { label: 'PAAM Trading', to: '/platforms/mt4' },
       { label: 'MAM Trading', to: '/platforms/mt4' },
       { label: 'Bot Trading', to: '/platforms/webtrader' },
-      { label: 'Account Types', to: '/open-account' },
-      { label: 'Trading Conditions', to: '/why-enrise' },
+      { label: 'Account Types', href: CRM_PORTAL_URL },
+      { label: 'Trading Conditions', to: '/why-enrise#account-conditions' },
     ],
   },
   {
@@ -39,7 +40,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Education', to: '/why-enrise' },
       { label: 'Events & Webinars', to: '/about/global-presence' },
-      { label: 'E-Books', to: '/try-demo' },
+      { label: 'E-Books', href: CRM_PORTAL_URL },
       { label: 'Guides', to: '/platforms/webtrader' },
       { label: 'Blogs', to: '/about' },
     ],
@@ -97,11 +98,11 @@ function TelegramIcon() {
 }
 
 const SOCIAL_LINKS = [
-  { label: 'Facebook', href: '#facebook', icon: FacebookIcon },
-  { label: 'YouTube', href: '#youtube', icon: YouTubeIcon },
-  { label: 'X', href: '#x', icon: XIcon },
-  { label: 'WhatsApp', href: '#whatsapp', icon: WhatsAppIcon },
-  { label: 'Telegram', href: '#telegram', icon: TelegramIcon },
+  { label: 'Facebook', href: SOCIAL_PROFILES.facebook, icon: FacebookIcon },
+  { label: 'YouTube', href: SOCIAL_PROFILES.youtube, icon: YouTubeIcon },
+  { label: 'X', href: SOCIAL_PROFILES.x, icon: XIcon },
+  { label: 'WhatsApp', href: SOCIAL_PROFILES.whatsapp, icon: WhatsAppIcon },
+  { label: 'Telegram', href: SOCIAL_PROFILES.telegram, icon: TelegramIcon },
 ]
 
 export default function Footer() {
@@ -121,12 +122,22 @@ export default function Footer() {
                 <ul className="m-0 p-0 list-none flex flex-col gap-[10px]">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <Link
-                        to={link.to}
-                        className="text-[12px] font-medium leading-[1.35] text-[#111827] no-underline transition-colors duration-[160ms] ease-in-out hover:text-[#1664ff]"
-                      >
-                        {link.label}
-                      </Link>
+                      {link.href ? (
+                        <a
+                          href={link.href}
+                          rel="noopener"
+                          className="text-[12px] font-medium leading-[1.35] text-[#111827] no-underline transition-colors duration-[150ms] ease-out hover:text-[#1664ff]"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          to={link.to}
+                          className="text-[12px] font-medium leading-[1.35] text-[#111827] no-underline transition-colors duration-[150ms] ease-out hover:text-[#1664ff]"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -143,12 +154,27 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               {SOCIAL_LINKS.map((item) => {
                 const Icon = item.icon
+                if (!item.href) {
+                  return (
+                    <span
+                      key={item.label}
+                      role="img"
+                      aria-label={`${item.label} profile`}
+                      title={`${item.label} link pending`}
+                      className="w-[30px] h-[30px] rounded-full bg-[var(--enrise-btn-green)] text-white inline-flex items-center justify-center opacity-90"
+                    >
+                      <Icon />
+                    </span>
+                  )
+                }
                 return (
                   <a
                     key={item.label}
                     href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer me"
                     aria-label={item.label}
-                    className="w-[30px] h-[30px] rounded-full bg-[var(--enrise-btn-green)] text-white inline-flex items-center justify-center no-underline transition-[background-color,transform] duration-[180ms] ease-in-out hover:bg-[var(--enrise-btn-red)] hover:-translate-y-px"
+                    className="w-[30px] h-[30px] rounded-full bg-[var(--enrise-btn-green)] text-white inline-flex items-center justify-center no-underline transition-[background-color,transform] duration-[150ms] ease-out hover:bg-[var(--enrise-btn-red)] active:scale-[0.95]"
                   >
                     <Icon />
                   </a>

@@ -1,25 +1,9 @@
 import { useState } from 'react'
+import { CONTACT_FAQS } from '../data/enriseData'
+import Breadcrumbs from '../components/Breadcrumbs'
+import Reveal from '../components/Reveal'
 import TrustTicker from '../components/TrustTicker'
 import FindYourTrading from '../components/FindYourTrading'
-
-const FAQS = [
-  {
-    q: 'How quickly can I open and verify an Enrise trading account?',
-    a: 'Demo accounts are provisioned immediately in under 60 seconds. Live accounts typically complete digital identity verification within a few minutes once documents are submitted.',
-  },
-  {
-    q: 'What is the minimum deposit required to start trading?',
-    a: 'You can open a Standard account starting from $100 or a Raw ECN account from $200, with flexible base currency options.',
-  },
-  {
-    q: 'Which trading platforms does Enrise Global Markets support?',
-    a: 'All accounts connect seamlessly with MetaTrader 5 (MT5), MetaTrader 4 (MT4), Enrise WebTrader, and our iOS & Android Mobile App.',
-  },
-  {
-    q: 'How do I reach the Trading & Partnerships Desk?',
-    a: 'Use the inquiry form on this page or email info@enriseglobalmarkets.com for client support, IB/affiliate partnerships, or institutional onboarding.',
-  },
-]
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({
@@ -41,6 +25,13 @@ export default function ContactPage() {
       <section className="w-full bg-[linear-gradient(180deg,#fef2f2_0%,#f8fafd_42%,#ffffff_100%)] pt-[clamp(48px,6vw,84px)] px-8 pb-[clamp(44px,5vw,72px)] border-b border-[#edf1f7] max-sm:py-9 max-sm:px-5">
         <div className="w-full max-w-[820px] mx-auto grid grid-cols-1 gap-12 items-center text-center max-[1024px]:gap-8">
           <div className="flex flex-col items-center text-center">
+            <Breadcrumbs
+              centered
+              items={[
+                { label: 'Home', to: '/' },
+                { label: 'Contact Us', to: '/contact' },
+              ]}
+            />
             <span className="inline-flex items-center gap-[6px] py-[6px] px-[14px] mb-4 bg-[#eaf1ff] text-[#1664ff] rounded-full text-[10.5px] font-bold leading-none tracking-[0.06em] uppercase">
               CONTACT ENRISE GLOBAL MARKETS
             </span>
@@ -58,7 +49,7 @@ export default function ContactPage() {
       <section className="w-full py-[72px] px-8 bg-white max-sm:py-12 max-sm:px-5">
         <div className="w-full max-w-[1280px] mx-auto">
           <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-12 items-start max-[1024px]:grid-cols-1 max-[1024px]:gap-8">
-            <div>
+            <Reveal>
               <div className="max-w-[720px] mb-10 text-left">
                 <h2 className="m-0 mb-3 text-[clamp(26px,2.8vw,38px)] font-bold leading-[1.15] tracking-[-0.02em] text-[#1664ff]">
                   Direct Channels
@@ -69,8 +60,8 @@ export default function ContactPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">
-                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5">
-                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
+                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow] duration-[180ms] ease-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)]">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold tabular-nums">
                     01
                   </div>
                   <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
@@ -88,8 +79,8 @@ export default function ContactPage() {
                   </a>
                 </article>
 
-                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5">
-                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
+                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow] duration-[180ms] ease-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)]">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold tabular-nums">
                     02
                   </div>
                   <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
@@ -107,8 +98,8 @@ export default function ContactPage() {
                   </a>
                 </article>
 
-                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5">
-                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
+                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow] duration-[180ms] ease-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)]">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold tabular-nums">
                     03
                   </div>
                   <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
@@ -120,8 +111,8 @@ export default function ContactPage() {
                   </p>
                 </article>
 
-                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5">
-                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
+                <article className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow] duration-[180ms] ease-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)]">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold tabular-nums">
                     04
                   </div>
                   <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
@@ -132,9 +123,9 @@ export default function ContactPage() {
                   </p>
                 </article>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="bg-white border border-[#e2eaf6] rounded-[14px] py-[34px] px-8 shadow-[0_14px_34px_rgba(15,23,42,0.05)] text-left max-sm:py-6 max-sm:px-5">
+            <Reveal delay={80} className="bg-white border border-[#e2eaf6] rounded-[14px] py-[34px] px-8 shadow-[0_14px_34px_rgba(15,23,42,0.05)] text-left max-sm:py-6 max-sm:px-5">
               {submitted ? (
                 <div className="py-7 px-6 rounded-xl bg-[#eefbf3] border border-[#bbf7d0] text-left [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:text-[20px] [&_h3]:font-bold [&_h3]:text-[#0b0f19] [&_p]:m-0 [&_p]:mb-[18px] [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-[#374151]">
                   <span className="inline-flex py-[5px] px-3 rounded-full bg-[#1664ff] text-white text-[11px] font-bold tracking-[0.04em] mb-3">
@@ -148,7 +139,7 @@ export default function ContactPage() {
                   </p>
                   <button
                     type="button"
-                    className="inline-flex items-center justify-center h-[42px] px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] hover:-translate-y-px max-sm:flex-1"
+                    className="inline-flex items-center justify-center h-[42px] px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] active:scale-[0.985] max-sm:flex-1"
                     onClick={() => {
                       setSubmitted(false)
                       setFormState({
@@ -238,36 +229,36 @@ export default function ContactPage() {
 
                     <button
                       type="submit"
-                      className="w-full h-11 border-none rounded-lg bg-[var(--enrise-btn-green)] text-white text-[14px] font-bold cursor-pointer shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] transition-[background-color,transform] duration-[180ms] ease-in-out hover:bg-[var(--enrise-btn-green-hover)] hover:-translate-y-px"
+                      className="w-full h-11 border-none rounded-lg bg-[var(--enrise-btn-green)] text-white text-[14px] font-bold cursor-pointer shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] transition-[background-color,transform] duration-[150ms] ease-out hover:bg-[var(--enrise-btn-green-hover)] active:scale-[0.99]"
                     >
                       Send Message
                     </button>
                   </form>
                 </>
               )}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="w-full py-[72px] px-8 bg-[#f7f9fc] max-sm:py-12 max-sm:px-5">
+      <section id="faqs" className="w-full py-[72px] px-8 bg-[#f7f9fc] max-sm:py-12 max-sm:px-5">
         <div className="w-full max-w-[1280px] mx-auto">
-          <div className="max-w-[720px] mb-10 text-left">
+          <Reveal className="max-w-[720px] mb-10 text-left">
             <span className="inline-flex items-center gap-[6px] py-[6px] px-[14px] mb-4 bg-[#eaf1ff] text-[#1664ff] rounded-full text-[10.5px] font-bold leading-none tracking-[0.06em] uppercase">
               FREQUENTLY ASKED QUESTIONS
             </span>
             <h2 className="m-0 mb-3 text-[clamp(26px,2.8vw,38px)] font-bold leading-[1.15] tracking-[-0.02em] text-[#0b0f19]">
               Quick Answers
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-3">
-            {FAQS.map((faq, idx) => {
+          <Reveal delay={60} className="flex flex-col gap-3">
+            {CONTACT_FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx
               return (
                 <div
                   key={faq.q}
-                  className="bg-white border border-[#e2eaf6] rounded-[10px] overflow-hidden text-left"
+                  className="bg-white border border-[#e2eaf6] rounded-[10px] overflow-hidden text-left transition-colors duration-150 hover:border-[#cfd9ea]"
                 >
                   <button
                     type="button"
@@ -276,17 +267,30 @@ export default function ContactPage() {
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                   >
                     <span>{faq.q}</span>
-                    <span>{isOpen ? '−' : '+'}</span>
+                    <span
+                      className={`inline-flex items-center justify-center w-6 h-6 text-[#475569] transition-transform duration-200 ease-out ${
+                        isOpen ? 'rotate-45' : 'rotate-0'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
                   </button>
-                  {isOpen && (
-                    <div className="pt-0 px-[22px] pb-[18px] text-[13.5px] leading-[1.6] text-[#4b5563]">
-                      {faq.a}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-[220ms] ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pt-0 px-[22px] pb-[18px] text-[13.5px] leading-[1.6] text-[#4b5563]">
+                        {faq.a}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               )
             })}
-          </div>
+          </Reveal>
         </div>
       </section>
 

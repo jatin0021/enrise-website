@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import globeEmblem from '../assets/feel-difference-globe.jpg'
+import globeEmblem from '../assets/feel-difference-globe.webp'
+import Reveal from './Reveal'
 
 export default function FeelTheDifference() {
   return (
@@ -8,7 +9,7 @@ export default function FeelTheDifference() {
       aria-labelledby="feel-difference-heading"
     >
       <div className="w-full max-w-[1280px] mx-auto grid grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] gap-12 items-center max-[900px]:grid-cols-1 max-[900px]:gap-9">
-        <div className="flex flex-col items-start text-left">
+        <Reveal className="flex flex-col items-start text-left">
           <span className="inline-flex items-center px-[14px] py-[6px] mb-[18px] bg-[#fef2f2] border border-[#fecaca] text-[#b91c1c] rounded-full text-[10.5px] font-bold leading-none tracking-[0.06em] uppercase">
             WHY ENRISE GLOBAL MARKETS
           </span>
@@ -30,20 +31,23 @@ export default function FeelTheDifference() {
 
           <Link
             to="/why-enrise"
-            className="inline-flex items-center justify-center h-10 px-[22px] bg-[var(--enrise-btn-green)] text-white rounded-[6px] text-[13px] font-semibold leading-none no-underline whitespace-nowrap shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] transition-[background-color,transform] duration-[180ms] ease-in-out hover:bg-[var(--enrise-btn-green-hover)] hover:-translate-y-px"
+            className="inline-flex items-center justify-center h-10 px-[22px] bg-[var(--enrise-btn-green)] text-white rounded-[6px] text-[13px] font-semibold leading-none no-underline whitespace-nowrap shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] transition-[background-color,transform] duration-[150ms] ease-out hover:bg-[var(--enrise-btn-green-hover)] active:scale-[0.985]"
           >
             Explore Why Enrise
           </Link>
-        </div>
+        </Reveal>
 
-        <div className="flex items-center justify-center">
+        <Reveal delay={80} className="flex items-center justify-center">
           <img
             src={globeEmblem}
             alt="Global market growth emblem with globe and rising gold chart"
+            width="820"
+            height="820"
+            decoding="async"
             className="w-full max-w-[410px] h-auto block mix-blend-multiply select-none max-[900px]:max-w-[320px]"
             loading="lazy"
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   )

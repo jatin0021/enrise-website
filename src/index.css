@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
+  --font-serif: 'Plus Jakarta Sans Variable', sans-serif;
+  --font-mono: 'Plus Jakarta Sans Variable', sans-serif;
+}
+
 :root {
   --enrise-primary: #1664ff;
   --enrise-primary-hover: #0e53e0;
@@ -24,6 +30,13 @@
   --enrise-rose-bg: #fef2f2;
   --enrise-rose-border: #fecaca;
   --enrise-rose-text: #b91c1c;
+
+  /* Unified editorial motion system */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-interactive: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-reveal: 520ms;
 }
 
 @layer base {
@@ -31,7 +44,11 @@
   *::before,
   *::after {
     box-sizing: border-box;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-family: 'Plus Jakarta Sans Variable', sans-serif !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   html,
@@ -40,7 +57,7 @@
     padding: 0;
     background-color: #ffffff;
     color: #111827;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-family: 'Plus Jakarta Sans Variable', sans-serif !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -49,8 +66,10 @@
   input,
   select,
   textarea,
-  a {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  a,
+  svg text,
+  svg tspan {
+    font-family: 'Plus Jakarta Sans Variable', sans-serif !important;
   }
 
   #root {
@@ -62,11 +81,82 @@
   }
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll reveal: GPU-composited opacity + subtle 12px rise, zero overshoot */
+.enrise-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform var(--duration-reveal) var(--ease-editorial) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.enrise-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Route settle animation: gentle fade + 6px lift, never delays hero LCP */
+@keyframes enrise-page-enter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.enrise-page-enter {
+  animation: enrise-page-enter 220ms var(--ease-editorial) both;
+}
+
+/* Dropdown & drawer entry */
+@keyframes enrise-menu-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.enrise-menu-enter {
+  animation: enrise-menu-enter 160ms var(--ease-editorial) both;
+}
+
 @keyframes enrise-marquee {
   0% {
     transform: translateX(0);
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .enrise-reveal,
+  .enrise-reveal[data-visible='true'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .enrise-page-enter,
+  .enrise-menu-enter {
+    animation: none !important;
   }
 }

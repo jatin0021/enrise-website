@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import monitorScene from '../assets/monitor-scene.jpg'
+import monitorScene from '../assets/monitor-scene.webp'
 import { BrandLogoIcon } from './BrandLogo'
 
 const CHART_SERIES = {
@@ -254,7 +254,7 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
               <TradingGraphSvg timeframe={timeframe} compact />
             </div>
 
-            <div className="grid grid-cols-3 gap-2 bg-white border border-[#e6edf7] rounded-[10px] py-[9px] px-[10px] text-center [&_span]:block [&_span]:text-[10px] [&_span]:text-[#64748b] [&_span]:font-medium [&_strong]:block [&_strong]:text-[11.5px] [&_strong]:text-[#0b0f19] [&_strong]:font-bold [&_strong]:mt-[2px]">
+            <div className="grid grid-cols-3 gap-2 bg-white border border-[#e6edf7] rounded-[10px] py-[9px] px-[10px] text-center tabular-nums [&_span]:block [&_span]:text-[10px] [&_span]:text-[#64748b] [&_span]:font-medium [&_strong]:block [&_strong]:text-[11.5px] [&_strong]:text-[#0b0f19] [&_strong]:font-bold [&_strong]:mt-[2px]">
               <div>
                 <span>Spread</span>
                 <strong>0.0</strong>
@@ -290,6 +290,10 @@ export default function TradingDevicePreview({ platformId = 'mt5' }) {
       <img
         src={monitorScene}
         alt="Desktop trading terminal with live candlestick graph"
+        width="1200"
+        height="675"
+        loading="lazy"
+        decoding="async"
         className="w-full h-full block object-cover select-none pointer-events-none"
       />
 

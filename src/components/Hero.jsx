@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import heroBg from '../assets/hero-bg.jpg'
+import heroBg from '../assets/hero-bg.webp'
+import { CRM_PORTAL_URL } from '../data/enriseData'
 
 function CandlestickIcon() {
   return (
@@ -43,6 +43,10 @@ export default function Hero() {
         <img
           src={heroBg}
           alt=""
+          width="1344"
+          height="756"
+          fetchPriority="high"
+          decoding="sync"
           className="absolute left-1/2 bottom-0 -translate-x-1/2 w-full min-w-[1120px] max-w-none h-auto block object-cover object-bottom select-none max-[1024px]:min-w-[920px] max-sm:min-w-[680px]"
         />
         <div className="absolute top-0 left-0 right-0 h-[36%] bg-[linear-gradient(180deg,rgba(238,243,250,0.92)_0%,rgba(241,246,252,0.45)_55%,rgba(241,246,252,0)_100%)]" />
@@ -68,18 +72,20 @@ export default function Hero() {
           </p>
 
           <div className="inline-flex items-center justify-center gap-3 flex-wrap max-sm:w-full max-sm:max-w-[320px]">
-            <Link
-              to="/open-account"
-              className="inline-flex items-center justify-center h-11 px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_14px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] hover:-translate-y-px max-sm:flex-1 max-sm:px-[18px]"
+            <a
+              href={CRM_PORTAL_URL}
+              rel="noopener"
+              className="inline-flex items-center justify-center h-11 px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_14px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] active:scale-[0.985] max-sm:flex-1 max-sm:px-[18px]"
             >
               Open Account
-            </Link>
-            <Link
-              to="/try-demo"
-              className="inline-flex items-center justify-center h-11 px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] shadow-[0_4px_14px_var(--enrise-btn-red-shadow)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)] hover:-translate-y-px max-sm:flex-1 max-sm:px-[18px]"
+            </a>
+            <a
+              href={CRM_PORTAL_URL}
+              rel="noopener"
+              className="inline-flex items-center justify-center h-11 px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] shadow-[0_4px_14px_var(--enrise-btn-red-shadow)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)] active:scale-[0.985] max-sm:flex-1 max-sm:px-[18px]"
             >
               Try a Demo
-            </Link>
+            </a>
           </div>
         </div>
       </div>

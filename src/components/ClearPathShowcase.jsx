@@ -1,6 +1,7 @@
-import monitorScene from '../assets/monitor-scene.jpg'
-import bentoTiles from '../assets/bento-tiles.jpg'
+import monitorScene from '../assets/monitor-scene.webp'
+import bentoTiles from '../assets/bento-tiles.webp'
 import { BrandLogoIcon } from './BrandLogo'
+import Reveal from './Reveal'
 
 function MiniChevron() {
   return (
@@ -27,10 +28,13 @@ export default function ClearPathShowcase() {
       className="w-full bg-[linear-gradient(180deg,#b8d3f2_0%,#c8def6_55%,#d6e6f8_100%)] overflow-hidden"
       aria-label="A Clear Path to Global Markets"
     >
-      <div className="relative w-full aspect-video mx-auto overflow-hidden">
+      <Reveal className="relative w-full aspect-video mx-auto overflow-hidden">
         <img
           src={monitorScene}
           alt="Desktop display showcasing ENRISE Global Markets platform"
+          width="1200"
+          height="675"
+          decoding="async"
           className="w-full h-full block object-cover select-none pointer-events-none"
           loading="lazy"
         />
@@ -85,13 +89,16 @@ export default function ClearPathShowcase() {
               <img
                 src={bentoTiles}
                 alt="Modular trading instrument tiles"
+                width="960"
+                height="540"
+                decoding="async"
                 className="w-[68%] max-h-full object-contain object-bottom mix-blend-multiply translate-y-[10%] select-none"
                 loading="lazy"
               />
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

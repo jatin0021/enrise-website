@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom'
+import { CRM_PORTAL_URL } from '../data/enriseData'
+import Breadcrumbs from '../components/Breadcrumbs'
+import Reveal from '../components/Reveal'
 import TradeSmarter from '../components/TradeSmarter'
 import TrustTicker from '../components/TrustTicker'
 import FindYourTrading from '../components/FindYourTrading'
@@ -104,12 +107,27 @@ const ABOUT_SECTIONS = {
 
 export default function AboutPage({ variant = 'company' }) {
   const data = ABOUT_SECTIONS[variant] || ABOUT_SECTIONS.company
+  const breadcrumbItems =
+    variant === 'company'
+      ? [
+          { label: 'Home', to: '/' },
+          { label: 'About Enrise', to: '/about' },
+        ]
+      : [
+          { label: 'Home', to: '/' },
+          { label: 'About', to: '/about' },
+          {
+            label: variant === 'regulation' ? 'Regulation & Security' : 'Global Presence',
+            to: variant === 'regulation' ? '/about/regulation' : '/about/global-presence',
+          },
+        ]
 
   return (
     <div className="w-full flex flex-col">
       <section className="w-full bg-[linear-gradient(180deg,#fef2f2_0%,#f8fafd_42%,#ffffff_100%)] pt-[clamp(48px,6vw,84px)] px-8 pb-[clamp(44px,5vw,72px)] border-b border-[#edf1f7] max-sm:py-9 max-sm:px-5">
         <div className="w-full max-w-[820px] mx-auto grid grid-cols-1 gap-12 items-center text-center max-[1024px]:gap-8">
           <div className="flex flex-col items-center text-center">
+            <Breadcrumbs items={breadcrumbItems} centered />
             <span className="inline-flex items-center gap-[6px] py-[6px] px-[14px] mb-4 bg-[#eaf1ff] text-[#1664ff] rounded-full text-[10.5px] font-bold leading-none tracking-[0.06em] uppercase">
               {data.pill}
             </span>
@@ -127,7 +145,7 @@ export default function AboutPage({ variant = 'company' }) {
             >
               <Link
                 to="/about"
-                className={`inline-flex items-center h-[38px] px-[18px] rounded-full border text-[13px] font-semibold no-underline cursor-pointer transition-all duration-[160ms] ease-in-out ${
+                className={`inline-flex items-center h-[38px] px-[18px] rounded-full border text-[13px] font-semibold no-underline cursor-pointer transition-colors duration-[150ms] ease-out ${
                   variant === 'company'
                     ? 'bg-[var(--enrise-btn-green)] border-[var(--enrise-btn-green)] text-white hover:text-white'
                     : 'border-[#dbe4f2] bg-white text-[#1f2937] hover:border-[var(--enrise-btn-green)] hover:text-[var(--enrise-btn-green)]'
@@ -137,7 +155,7 @@ export default function AboutPage({ variant = 'company' }) {
               </Link>
               <Link
                 to="/about/regulation"
-                className={`inline-flex items-center h-[38px] px-[18px] rounded-full border text-[13px] font-semibold no-underline cursor-pointer transition-all duration-[160ms] ease-in-out ${
+                className={`inline-flex items-center h-[38px] px-[18px] rounded-full border text-[13px] font-semibold no-underline cursor-pointer transition-colors duration-[150ms] ease-out ${
                   variant === 'regulation'
                     ? 'bg-[var(--enrise-btn-green)] border-[var(--enrise-btn-green)] text-white hover:text-white'
                     : 'border-[#dbe4f2] bg-white text-[#1f2937] hover:border-[var(--enrise-btn-green)] hover:text-[var(--enrise-btn-green)]'
@@ -147,7 +165,7 @@ export default function AboutPage({ variant = 'company' }) {
               </Link>
               <Link
                 to="/about/global-presence"
-                className={`inline-flex items-center h-[38px] px-[18px] rounded-full border text-[13px] font-semibold no-underline cursor-pointer transition-all duration-[160ms] ease-in-out ${
+                className={`inline-flex items-center h-[38px] px-[18px] rounded-full border text-[13px] font-semibold no-underline cursor-pointer transition-colors duration-[150ms] ease-out ${
                   variant === 'presence'
                     ? 'bg-[var(--enrise-btn-green)] border-[var(--enrise-btn-green)] text-white hover:text-white'
                     : 'border-[#dbe4f2] bg-white text-[#1f2937] hover:border-[var(--enrise-btn-green)] hover:text-[var(--enrise-btn-green)]'
@@ -157,25 +175,27 @@ export default function AboutPage({ variant = 'company' }) {
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center h-[38px] px-[18px] rounded-full border border-[#dbe4f2] bg-white text-[#1f2937] text-[13px] font-semibold no-underline cursor-pointer transition-all duration-[160ms] ease-in-out hover:border-[var(--enrise-btn-green)] hover:text-[var(--enrise-btn-green)]"
+                className="inline-flex items-center h-[38px] px-[18px] rounded-full border border-[#dbe4f2] bg-white text-[#1f2937] text-[13px] font-semibold no-underline cursor-pointer transition-colors duration-[150ms] ease-out hover:border-[var(--enrise-btn-green)] hover:text-[var(--enrise-btn-green)]"
               >
                 Contact Us
               </Link>
             </div>
 
             <div className="inline-flex items-center gap-3 flex-wrap max-sm:w-full">
-              <Link
-                to="/open-account"
-                className="inline-flex items-center justify-center h-[42px] px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] hover:-translate-y-px max-sm:flex-1"
+              <a
+                href={CRM_PORTAL_URL}
+                rel="noopener"
+                className="inline-flex items-center justify-center h-[42px] px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-green)] text-white border border-[var(--enrise-btn-green)] shadow-[0_4px_12px_var(--enrise-btn-green-shadow)] hover:bg-[var(--enrise-btn-green-hover)] hover:border-[var(--enrise-btn-green-hover)] active:scale-[0.985] max-sm:flex-1"
               >
                 Open Account
-              </Link>
-              <Link
-                to="/try-demo"
-                className="inline-flex items-center justify-center h-[42px] px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[180ms] ease-in-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] shadow-[0_4px_12px_var(--enrise-btn-red-shadow)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)] hover:-translate-y-px max-sm:flex-1"
+              </a>
+              <a
+                href={CRM_PORTAL_URL}
+                rel="noopener"
+                className="inline-flex items-center justify-center h-[42px] px-6 rounded-lg text-[13.5px] font-semibold leading-none no-underline whitespace-nowrap cursor-pointer transition-[background-color,border-color,transform] duration-[150ms] ease-out bg-[var(--enrise-btn-red)] text-white border border-[var(--enrise-btn-red)] shadow-[0_4px_12px_var(--enrise-btn-red-shadow)] hover:bg-[var(--enrise-btn-red-hover)] hover:border-[var(--enrise-btn-red-hover)] active:scale-[0.985] max-sm:flex-1"
               >
                 Try a Demo
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -183,7 +203,7 @@ export default function AboutPage({ variant = 'company' }) {
 
       <section className="w-full py-[72px] px-8 bg-[#f5f8fc] max-sm:py-12 max-sm:px-5">
         <div className="w-full max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-4 gap-[18px] max-[1024px]:grid-cols-2 max-sm:grid-cols-1">
+          <Reveal className="grid grid-cols-4 gap-[18px] tabular-nums max-[1024px]:grid-cols-2 max-sm:grid-cols-1">
             {data.stats.map((stat) => (
               <div
                 key={stat.label}
@@ -200,37 +220,36 @@ export default function AboutPage({ variant = 'company' }) {
                 </div>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="w-full py-[72px] px-8 bg-white max-sm:py-12 max-sm:px-5">
         <div className="w-full max-w-[1280px] mx-auto">
-          <div className="max-w-[720px] mb-10 text-left">
+          <Reveal className="max-w-[720px] mb-10 text-left">
             <h2 className="m-0 mb-3 text-[clamp(26px,2.8vw,38px)] font-bold leading-[1.15] tracking-[-0.02em] text-[#1664ff]">
               {data.cardsHeading}
             </h2>
             <p className="m-0 text-[15px] font-normal leading-[1.6] text-[#4b5563]">
               {data.cardsDesc}
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-3 gap-5 max-[1024px]:grid-cols-2 max-sm:grid-cols-1">
-            {data.cards.map((card) => (
-              <article
-                key={card.code}
-                className="bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow,transform] duration-200 ease-in-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)] hover:-translate-y-0.5"
-              >
-                <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold">
-                  {card.code}
-                </div>
-                <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
-                  {card.title}
-                </h3>
-                <p className="m-0 text-[13.5px] font-normal leading-[1.6] text-[#4b5563]">
-                  {card.copy}
-                </p>
-              </article>
+            {data.cards.map((card, idx) => (
+              <Reveal key={card.code} delay={idx * 60}>
+                <article className="h-full bg-[#f5f8fc] border border-[#e6edf8] rounded-xl py-7 px-[26px] text-left flex flex-col transition-[border-color,box-shadow] duration-[180ms] ease-out hover:border-[#cbdbf6] hover:shadow-[0_12px_26px_rgba(21,101,216,0.06)]">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#eaf1ff] text-[#1664ff] flex items-center justify-center mb-5 text-[15px] font-bold tabular-nums">
+                    {card.code}
+                  </div>
+                  <h3 className="m-0 mb-2 text-[18px] font-bold leading-[1.3] text-[#0b0f19]">
+                    {card.title}
+                  </h3>
+                  <p className="m-0 text-[13.5px] font-normal leading-[1.6] text-[#4b5563]">
+                    {card.copy}
+                  </p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
